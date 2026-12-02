@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تشخیص چهره و بدن</title>
+<style>
+/* ---- ۱ ظاهر | 1 Styles ---- */
+/* صفحه | Page: رنگ‌ها و چیدمان کلی */
+:root{color-scheme:dark}
+body{margin:0;background:#10151f;color:#e8edf5;font:16px Tahoma,system-ui,sans-serif;padding:12px;max-width:900px;margin-inline:auto}
+h1{font-size:20px;margin:4px 0 10px}
+/* دکمه‌ها | Buttons: دکمه‌های دوربین، عکس و توقف */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button,label.btn{background:#2d6cdf;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+button.gray{background:#3a4560}
+button:disabled{opacity:.5}
+/* گزینه‌ها | Options: انتخاب اینکه چه چیزی نشان داده شود */
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.opts label{display:flex;align-items:center;gap:5px}
+/* صحنه | Stage: جای نمایش تصویر و کادرها */
+.stage{background:#000;border-radius:12px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;height:auto;display:block}
+/* وضعیت | Status: پیام‌ها و شمارش */
+#st{margin:10px 0;color:#9fb0c9}
+.cnt{display:flex;gap:16px;flex-wrap:wrap}
+.cnt span{background:#1a2233;border-radius:8px;padding:6px 10px}
+</style>
+</head>
+<body>
+<h1>تشخیص انسان، چهره و بدن (آفلاین)</h1>
+
+<!-- دکمه‌ها | Buttons: شروع و توقف دوربین، انتخاب عکس -->
+<div class="bar">
+  <button id="bCam">باز کردن دوربین</button>
+  <button id="bFlip" class="gray" disabled>عوض کردن دوربین</button>
+  <label class="btn">انتخاب عکس<input id="fPic" type="file" accept="image/*" hidden></label>
+  <button id="bStop" class="gray" disabled>توقف</button>
+</div>
+
+<!-- گزینه‌ها | Options: روشن و خاموش کردن هر نوع تشخیص -->
+<div class="opts">
+  <label><input type="checkbox" id="cFace" checked> چهره</label>
+  <label><input type="checkbox" id="cBody" checked> بدن (اسکلت)</label>
+  <label><input type="checkbox" id="cPerson" checked> انسان (کادر کامل)</label>
+</div>
+
+<!-- صحنه | Stage: تصویر دوربین یا عکس همراه کادرها -->
+<div class="stage"><canvas id="view" width="640" height="360"></canvas></div>
+<video id="vid" playsinline muted hidden></video>
+
+<!-- وضعیت | Status: پیام و تعداد پیدا شده‌ها -->
+<div id="st">یک عکس انتخاب کنید یا دوربین را باز کنید.</div>
+<div class="cnt"><span>چهره: <b id="nF">0</b></span><span>بدن: <b id="nB">0</b></span><span>انسان: <b id="nP">0</b></span></div>
+
+<script src="human.js"></script>
+<script>
+/* ---- ۲ برنامه | 2 App ---- */
+/* ابزار کوچک | Helpers: میانبر برای پیدا کردن عنصر و نوشتن پیام */
+const $=id=>document.getElementById(id);
+const say=t=>$('st').textContent=t;
+
+/* موتور تشخیص | Detection Engine: مدل‌ها از پوشه models همین سایت خوانده می‌شوند (بدون اینترنت) */
+const human=new Human.Human({
+  modelBasePath:'./models/',backend:'webgl',debug:false,
+  face:{enabled:true,detector:{rotation:false,maxDetected:10},mesh:{enabled:true},iris:{enabled:false},description:{enabled:false},emotion:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false}},
+  body:{enabled:true,modelPath:'movenet-lightning.json',maxDetected:5},
+  object:{enabled:true,modelPath:'centernet.json',minConfidence:0.4,maxDetected:10},
+  hand:{enabled:false},gesture:{enabled:false},segmentation:{enabled:false},filter:{enabled:true}
+});
+
+/* حافظه برنامه | App State: دوربین روشن است؟ چه چیزی پشت کادرها کشیده شود؟ آخرین نتیجه چه بود؟ */
+let stream=null,running=false,facing='user',busy=false,base=null,last=null;
+
+/* تشخیص امن | Safe Detect: اگر کارت گرافیک جواب نداد، با پردازنده معمولی ادامه می‌دهد */
+async function detect(src){
+  try{return await human.detect(src)}
+  catch(e){
+    if(human.config.backend==='cpu')throw e;
+    human.config.backend='cpu';await human.init();return await human.detect(src);
+  }
+}
+
+/* کادر | Box: کشیدن یک کادر رنگی با برچسب */
+function box(x,b,color,text){
+  x.strokeStyle=color;x.strokeRect(b[0],b[1],b[2],b[3]);
+  const h=x.lineWidth*6+8,w=x.measureText(text).width+10,ty=Math.max(0,b[1]-h);
+  x.fillStyle=color;x.fillRect(b[0],ty,w,h);
+  x.fillStyle='#000';x.textBaseline='middle';x.textAlign='left';x.fillText(text,b[0]+5,ty+h/2);
+}
+
+/* خطوط اسکلت | Skeleton Links: کدام نقطه‌های بدن به هم وصل می‌شوند */
+const LINKS=[['leftShoulder','rightShoulder'],['leftShoulder','leftElbow'],['leftElbow','leftWrist'],['rightShoulder','rightElbow'],['rightElbow','rightWrist'],['leftShoulder','leftHip'],['rightShoulder','rightHip'],['leftHip','rightHip'],['leftHip','leftKnee'],['leftKnee','leftAnkle'],['rightHip','rightKnee'],['rightKnee','rightAnkle']];
+
+/* کشیدن نتیجه | Render: تصویر را می‌کشد و روی آن چهره، بدن و انسان را علامت می‌زند */
+function render(){
+  if(!base)return;
+  const c=$('view'),x=c.getContext('2d'),w=base.videoWidth||base.width,h=base.videoHeight||base.height;
+  c.width=w;c.height=h;x.drawImage(base,0,0,w,h);
+  if(!last)return;
+  x.lineWidth=Math.max(2,w/300);x.font=`${Math.max(13,w/50)}px Tahoma`;
+  let nF=0,nB=0,nP=0;
+  if($('cFace').checked)for(const f of last.face){box(x,f.box,'#2ecc71','چهره '+Math.round(f.score*100)+'٪');nF++}
+  if($('cBody').checked)for(const b of last.body){
+    const k={};for(const p of b.keypoints)if(p.score>0.3)k[p.part]=p.position;
+    x.strokeStyle='#4aa3ff';x.beginPath();
+    for(const [a,z] of LINKS)if(k[a]&&k[z]){x.moveTo(k[a][0],k[a][1]);x.lineTo(k[z][0],k[z][1])}
+    x.stroke();x.fillStyle='#4aa3ff';
+    for(const p in k){x.beginPath();x.arc(k[p][0],k[p][1],x.lineWidth*1.6,0,7);x.fill()}
+    nB++;
+  }
+  if($('cPerson').checked)for(const o of last.object)if(o.label==='person'){box(x,o.box,'#ffa94d','انسان '+Math.round(o.score*100)+'٪');nP++}
+  $('nF').textContent=nF;$('nB').textContent=nB;$('nP').textContent=nP;
+}
+
+/* حلقه دوربین | Camera Loop: هر بار یک فریم می‌گیرد، تشخیص می‌دهد و نشان می‌دهد */
+async function loop(){
+  if(!running)return;
+  const v=$('vid');
+  if(v.readyState>=2&&!busy){
+    busy=true;
+    try{base=v;last=await detect(v);render()}catch(e){say('خطا: '+e.message)}
+    busy=false;
+  }
+  requestAnimationFrame(loop);
+}
+
+/* دوربین | Camera: روشن کردن و خاموش کردن دوربین */
+function stopCam(){
+  running=false;if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;$('bStop').disabled=$('bFlip').disabled=true;
+}
+async function startCam(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('این مرورگر یا آدرس اجازه‌ی دوربین نمی‌دهد (آدرس باید https یا localhost باشد).');return}
+  stopCam();say('در حال باز کردن دوربین…');
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:960}},audio:false});
+    const v=$('vid');v.srcObject=stream;await v.play();
+    last=null;running=true;$('bStop').disabled=$('bFlip').disabled=false;say('دوربین روشن است.');loop();
+  }catch(e){say('دوربین باز نشد: '+(e.name==='NotAllowedError'?'اجازه داده نشد.':e.message))}
+}
+
+/* عکس | Photo: انتخاب عکس از گالری و تشخیص روی آن */
+async function usePhoto(file){
+  stopCam();say('در حال تشخیص…');
+  try{
+    const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
+    const s=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(img.src);base=c;last=await detect(c);render();
+    say(last.face.length+last.body.length+last.object.length?'تمام شد.':'چیزی پیدا نشد.');
+  }catch(e){say('خطا: '+e.message)}
+}
+
+/* رویدادها | Events: وصل کردن دکمه‌ها به کارها */
+$('bCam').onclick=startCam;
+$('bStop').onclick=()=>{stopCam();say('دوربین خاموش شد.')};
+$('bFlip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
+$('fPic').onchange=e=>{if(e.target.files[0])usePhoto(e.target.files[0]);e.target.value=''};
+for(const id of ['cFace','cBody','cPerson'])$(id).onchange=render;
+
+/* آماده‌سازی و آفلاین | Startup & Offline: بارگذاری مدل‌ها و ثبت ذخیره‌ی آفلاین */
+human.load().then(()=>say('مدل‌ها آماده‌اند. عکس انتخاب کنید یا دوربین را باز کنید.')).catch(e=>say('مدل‌ها بارگذاری نشدند: '+e.message));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
