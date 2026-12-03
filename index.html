@@ -31,6 +31,12 @@ canvas{width:100%;max-height:62vh;object-fit:contain;display:block}
 #hint{font-size:14px;color:#ffd27a;margin-top:6px}
 .sp::before{content:'';display:inline-block;width:14px;height:14px;border:2px solid #4aa3ff;border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;margin-inline-end:8px;vertical-align:-2px}
 @keyframes r{to{transform:rotate(360deg)}}
+/* کارت‌های اطلاعات | Info Cards: نمایش زنده‌ی حرکت چهره، چشم، لب، بدن و دست */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:10px}
+.card{background:#1a2233;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7}
+.card b{display:block;color:#7cc4ff;margin-bottom:2px}
+.card span{color:#9fb0c9}
+.note{font-size:13px;color:#9fb0c9;margin-top:8px}
 /* وضعیت | Status: پیام‌ها و شمارش */
 #st{margin:10px 0;color:#9fb0c9;min-height:24px}
 .cnt{display:flex;gap:8px;flex-wrap:wrap}
@@ -50,9 +56,12 @@ canvas{width:100%;max-height:62vh;object-fit:contain;display:block}
 
 <!-- گزینه‌ها | Options: روشن و خاموش کردن هر نوع تشخیص -->
 <div class="opts">
-  <label><input type="checkbox" id="cFace" checked> چهره</label>
+  <label><input type="checkbox" id="cFace" checked> کادر چهره</label>
+  <label><input type="checkbox" id="cDetail" checked> چشم، لب و فک</label>
   <label><input type="checkbox" id="cBody" checked> بدن (اسکلت)</label>
+  <label><input type="checkbox" id="cHand" checked> انگشت‌ها</label>
   <label><input type="checkbox" id="cPerson" checked> انسان</label>
+  <label><input type="checkbox" id="cMirror" checked> آینه</label>
 </div>
 
 <!-- صحنه | Stage: تصویر دوربین یا عکس همراه کادرها -->
@@ -64,7 +73,9 @@ canvas{width:100%;max-height:62vh;object-fit:contain;display:block}
 <div id="hint" hidden>دانلود فقط بار اول است؛ بعدش بدون اینترنت هم کار می‌کند.</div>
 <div id="st" class="sp">در حال آماده‌سازی…</div>
 <button id="bRetry" hidden>تلاش دوباره</button>
-<div class="cnt"><span>چهره: <b id="nF">0</b></span><span>بدن: <b id="nB">0</b></span><span>انسان: <b id="nP">0</b></span></div>
+<div class="cnt"><span>چهره: <b id="nF">0</b></span><span>بدن: <b id="nB">0</b></span><span>انسان: <b id="nP">0</b></span><span>دست: <b id="nH">0</b></span><span>سرعت: <b id="nS">0</b></span></div>
+<div id="info" class="grid"></div>
+<div class="note">چپ و راست همان‌طور است که روی صفحه می‌بینید. درصدها و زاویه‌ها تقریبی‌اند.</div>
 
 <script>
 /* ---- ۲ برنامه | 2 App ---- */
@@ -74,7 +85,7 @@ function say(t,spin){const s=$('st');s.textContent=t;s.classList.toggle('sp',!!s
 function setReady(on){$('bCam').disabled=!on;$('fPic').disabled=!on;$('pickL').classList.toggle('off',!on)}
 
 /* فایل‌های لازم | Needed Files: کتابخانه و مدل‌ها با حجم تقریبی (برای درصد دانلود) */
-const FILES=[['human.js',1583774],['models/blazeface.json',79038],['models/blazeface.bin',538928],['models/movenet-lightning.json',161813],['models/movenet-lightning.bin',4650216],['models/centernet.json',201673],['models/centernet.bin',4030290]];
+const FILES=[['human.js',1583774],['models/blazeface.json',79038],['models/facemesh.json',95845],['models/facemesh.bin',1477958],['models/iris.json',122025],['models/iris.bin',2599092],['models/handtrack.json',602812],['models/handtrack.bin',2964837],['models/handlandmark-lite.json',83013],['models/handlandmark-lite.bin',2023432],['models/blazeface.bin',538928],['models/movenet-lightning.json',161813],['models/movenet-lightning.bin',4650216],['models/centernet.json',201673],['models/centernet.bin',4030290]];
 const TOTAL=FILES.reduce((a,f)=>a+f[1],0),BLOBS=new Map();
 let got=0,fresh=false,human=null;
 
@@ -88,7 +99,7 @@ function onBytes(n,cached){
 
 /* گرفتن فایل | Get File: اول از حافظه‌ی گوشی، اگر نبود دانلود با نوار پیشرفت و ذخیره برای دفعه‌ی بعد */
 async function getFile(path){
-  let cache=null;try{cache=await caches.open('fd-v2')}catch(e){}
+  let cache=null;try{cache=await caches.open('fd-v3')}catch(e){}
   const hit=cache&&await cache.match(path);
   if(hit){const b=await hit.blob();onBytes(b.size,true);return b}
   const r=await fetch(path);if(!r.ok)throw new Error(path+' ('+r.status+')');
@@ -107,10 +118,10 @@ function makeEngine(){
     return f0(u,o)};
   human=new Human.Human({
     modelBasePath:'./models/',backend:'webgl',debug:false,
-    face:{enabled:true,detector:{rotation:false,maxDetected:10,minConfidence:0.5},mesh:{enabled:false},iris:{enabled:false},description:{enabled:false},emotion:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false}},
+    face:{enabled:true,detector:{rotation:false,maxDetected:5,minConfidence:0.5},mesh:{enabled:true},iris:{enabled:true},description:{enabled:false},emotion:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false}},
     body:{enabled:true,modelPath:'movenet-lightning.json',maxDetected:5},
     object:{enabled:true,modelPath:'centernet.json',minConfidence:0.4,maxDetected:10},
-    hand:{enabled:false},gesture:{enabled:false},segmentation:{enabled:false},filter:{enabled:true}
+    hand:{enabled:true,maxDetected:2,minConfidence:0.5,detector:{modelPath:'handtrack.json'},skeleton:{modelPath:'handlandmark-lite.json'}},gesture:{enabled:false},segmentation:{enabled:false},filter:{enabled:true}
   });
 }
 
@@ -130,16 +141,23 @@ async function boot(){
 }
 
 /* حافظه برنامه | App State: دوربین روشن است؟ چه چیزی پشت کادرها کشیده شود؟ آخرین نتیجه چه بود؟ */
-let stream=null,running=false,facing='user',busy=false,base=null,last=null,wl=null;
+let fps=0,stream=null,running=false,facing='user',busy=false,base=null,last=null,wl=null;
 
 /* تشخیص امن | Safe Detect: اگر کارت گرافیک جواب نداد، با پردازنده معمولی ادامه می‌دهد */
 async function detect(src){
+  applyOpts();
   try{return await human.detect(src)}
   catch(e){
     if(human.config.backend==='cpu')throw e;
     human.config.backend='cpu';await human.init();return await human.detect(src);
   }
 }
+
+/* ابزار ریاضی | Math Helpers: فاصله‌ی دو نقطه، محدود کردن عدد، درصد، تبدیل به درجه */
+const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pc=v=>Math.round(cl(v)*100),DEG=180/Math.PI;
+let mir=false;
+/* چپ و راست روی صفحه | Screen Side: چپ و راست تصویر اصلی را با حالت آینه هماهنگ می‌کند */
+const sc=r=>r==='L'?(mir?'راست':'چپ'):(mir?'چپ':'راست');
 
 /* کادر | Box: کشیدن یک کادر رنگی با برچسب (اندازه‌ی نوشته با اندازه‌ی نمایش روی گوشی هماهنگ است) */
 function box(x,b,color,text){
@@ -149,29 +167,163 @@ function box(x,b,color,text){
   x.fillStyle='#000';x.textBaseline='middle';x.textAlign='left';x.fillText(text,b[0]+fs*0.35,ty+h/2);
 }
 
-/* خطوط اسکلت | Skeleton Links: کدام نقطه‌های بدن به هم وصل می‌شوند */
+/* خطوط اسکلت و صورت | Skeleton & Face Lines: کدام نقطه‌ها به هم وصل می‌شوند */
 const LINKS=[['leftShoulder','rightShoulder'],['leftShoulder','leftElbow'],['leftElbow','leftWrist'],['rightShoulder','rightElbow'],['rightElbow','rightWrist'],['leftShoulder','leftHip'],['rightShoulder','rightHip'],['leftHip','rightHip'],['leftHip','leftKnee'],['leftKnee','leftAnkle'],['rightHip','rightKnee'],['rightKnee','rightAnkle']];
+const POLY=[[[33,160,159,158,133,153,145,144,33],'#00e5ff'],[[362,385,386,387,263,373,374,380,362],'#00e5ff'],[[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146,61],'#ff6ec7'],[[78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95,78],'#ff6ec7'],[[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454],'#ffd54a']];
+const FN=[['thumb','شست'],['index','اشاره'],['middle','میانی'],['ring','حلقه'],['pinky','کوچک']];
+function poly(x,pts,color,X){x.strokeStyle=color;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),p[1]):x.moveTo(X(p[0]),p[1]));x.stroke()}
 
-/* کشیدن نتیجه | Render: تصویر را می‌کشد و روی آن چهره، بدن و انسان را علامت می‌زند */
+/* موقعیت و فاصله | Position & Distance: کجای تصویر است و چقدر به دوربین نزدیک است */
+function where(b,w,h){
+  const cx=b[0]+b[2]/2,px=(mir?w-cx:cx)/w,py=(b[1]+b[3]/2)/h,t=[];
+  if(py<.35)t.push('بالا');else if(py>.65)t.push('پایین');
+  if(px<.35)t.push('چپ');else if(px>.65)t.push('راست');
+  return t.length?t.join(' و '):'وسط تصویر';
+}
+function dist(b,h,f,T){
+  const r=b[3]/h,t0=T||[.5,.28,.14];let t=r>t0[0]?'خیلی نزدیک':r>t0[1]?'نزدیک':r>t0[2]?'متوسط':'دور';
+  if(f&&f.distance){const cm=f.distance*100;t+=cm<100?` (حدود ${Math.round(cm)} سانتی‌متر)`:cm<500?` (حدود ${(cm/100).toFixed(1)} متر)`:' (بیش از ۵ متر)'}return t;
+}
+
+/* چهره | Face Analysis: چرخش سر، چشم و پلک، نگاه، لب و فک از نقطه‌های صورت */
+const BL={closed:false,n:0};
+function faceInfo(f,w,h){
+  const m=f.mesh,head=[['موقعیت',where(f.box,w,h)],['فاصله',dist(f.box,h,f)]],eyes=[],mouth=[];
+  if(!$('cDetail').checked||!m||m.length<468)return {head,eyes,mouth,yaw:0};
+  const yaw=-(f.rotation&&f.rotation.angle?f.rotation.angle.yaw:0)*DEG;
+  const roll=Math.atan2(m[263][1]-m[33][1],m[263][0]-m[33][0])*DEG;
+  const pit=(f.rotation&&f.rotation.angle?f.rotation.angle.pitch:0)*DEG;
+  head.push(['چرخش به چپ/راست',Math.abs(yaw)<12?'مستقیم':`به ${sc(yaw>0?'R':'L')} (${Math.round(Math.abs(yaw))}°)`]);
+  head.push(['بالا/پایین',Math.abs(pit)<12?'مستقیم':`${pit>0?'پایین':'بالا'} (${Math.round(Math.abs(pit))}°)`]);
+  head.push(['کج شدن',Math.abs(roll)<10?'صاف':`به ${sc(roll>0?'R':'L')} (${Math.round(Math.abs(roll))}°)`]);
+  const eR=(D(m[160],m[144])+D(m[158],m[153]))/(2*D(m[33],m[133])),eL=(D(m[385],m[380])+D(m[387],m[373]))/(2*D(m[362],m[263]));
+  const oR=pc((eR-.12)/.18),oL=pc((eL-.12)/.18),closed=oR<25&&oL<25;
+  if(BL.closed&&!closed)BL.n++;BL.closed=closed;
+  eyes.push([`چشم ${sc('L')}`,`${oR<25?'بسته':'باز'} (${oR}٪)`],[`چشم ${sc('R')}`,`${oL<25?'بسته':'باز'} (${oL}٪)`]);
+  eyes.push(['پلک زدن',BL.n+' بار'+(closed?' — الان بسته':'')]);
+  if(oR<25&&oL>60)eyes.push(['چشمک','با چشم '+sc('L')]);else if(oL<25&&oR>60)eyes.push(['چشمک','با چشم '+sc('R')]);
+  if(m.length>=478&&!closed){
+    const g=((m[468][0]-m[33][0])/(m[133][0]-m[33][0])+(m[473][0]-m[362][0])/(m[263][0]-m[362][0]))/2;
+    eyes.push(['نگاه',g<.42?'به '+sc('L'):g>.58?'به '+sc('R'):'وسط']);
+  }
+  const open=D(m[13],m[14])/D(m[61],m[291]),op=pc(open/.9),wr=D(m[61],m[291])/D(m[234],m[454]),jaw=pc(D(m[13],m[14])/D(m[10],m[152])/.3);
+  mouth.push(['دهان',`${op<10?'بسته':op<45?'نیمه‌باز':'باز'} (${op}٪)`]);
+  mouth.push(['لب‌ها',wr>.46?'لبخند':wr<.32?'غنچه':'عادی']);
+  mouth.push(['فک',`${jaw<20?'بسته':jaw<50?'کمی باز':'باز'} (${jaw}٪)`]);
+  return {head,eyes,mouth,yaw};
+}
+
+/* بدن | Body Analysis: شانه‌ها، دست‌ها، خم شدن و دیده شدن پاها */
+function bodyInfo(b,w,h){
+  const k={};for(const p of b.keypoints)if(p.score>0.3)k[p.part]=p.position;
+  const L=[['موقعیت',where(b.box,w,h)],['فاصله',dist(b.box,h,null,[.9,.6,.3])]],ls=k.leftShoulder,rs=k.rightShoulder;
+  if(ls&&rs){
+    const a=ls[0]<rs[0]?ls:rs,z=ls[0]<rs[0]?rs:ls,sw=D(a,z),tilt=Math.atan2(z[1]-a[1],z[0]-a[0])*DEG;
+    L.push(['شانه‌ها',Math.abs(tilt)<6?'صاف':`کج، سمت ${sc(tilt>0?'R':'L')} پایین‌تر`]);
+    for(const s of ['left','right']){
+      const sh=k[s+'Shoulder'],wr=k[s+'Wrist'];if(!wr)continue;
+      const side=sh[0]<(s==='left'?rs:ls)[0]?'L':'R';
+      L.push([`دست ${sc(side)}`,wr[1]<sh[1]?'بالای شانه':wr[1]>sh[1]+sw*0.9?'پایین':'میانه']);
+    }
+    if(k.leftHip&&k.rightHip){
+      const lean=Math.atan2((ls[0]+rs[0]-k.leftHip[0]-k.rightHip[0])/2,(k.leftHip[1]+k.rightHip[1]-ls[1]-rs[1])/2)*DEG;
+      L.push(['خم شدن بدن',Math.abs(lean)<8?'صاف':`به ${sc(lean>0?'R':'L')} (${Math.round(Math.abs(lean))}°)`]);
+    }
+  }
+  L.push(['پاها',k.leftKnee||k.rightKnee||k.leftAnkle||k.rightAnkle?'دیده می‌شوند':'دیده نمی‌شوند']);
+  return L;
+}
+
+/* دست و انگشت | Hand Analysis: هر انگشت باز است یا بسته */
+function handInfo(hd,w,h){
+  const L=[['موقعیت',where(hd.box,w,h)],['فاصله',dist(hd.box,h,null,[.5,.25,.1])]],st=[];let open=0;
+  for(const [k,n] of FN){
+    let c=hd.landmarks&&hd.landmarks[k]?hd.landmarks[k].curl:null;
+    if(!c&&hd.annotations&&hd.annotations[k]){const p=hd.annotations[k],wr=hd.annotations.palm[0],t=D(p[p.length-1],wr),mdl=D(p[1],wr);c=t>mdl*1.15?'none':t>mdl*.9?'half':'full'}
+    if(c==='none')open++;st.push(`${n}: ${c==='none'?'باز':c==='half'?'نیمه':'بسته'}`);
+  }
+  L.push(['انگشت‌ها',st.join('، ')],['انگشت باز',open+' عدد']);
+  return L;
+}
+
+/* حرکت | Motion: سرعت، جهت، نزدیک و دور شدن و چرخش سر از روی چند فریم اخیر */
+const HF=[],HH=[];
+function track(hist,b,now,yaw){
+  hist.push({t:now,cx:b[0]+b[2]/2,cy:b[1]+b[3]/2,h:b[3],yaw:yaw||0});
+  while(hist.length&&now-hist[0].t>1200)hist.shift();
+  const o=hist.find(e=>now-e.t>=250);if(!o)return null;
+  const c=hist[hist.length-1],dt=(now-o.t)/1000,vx=(c.cx-o.cx)/dt/c.h,vy=(c.cy-o.cy)/dt/c.h;
+  return {sp:Math.hypot(vx,vy),vx,vy,zr:(c.h/o.h-1)/dt,yr:(c.yaw-o.yaw)/dt};
+}
+function moveText(t){
+  if(!t)return 'در حال سنجش…';
+  const d=[];if(t.sp>=.3){if(Math.abs(t.vx)>Math.abs(t.vy)*.6)d.push('به '+sc(t.vx>0?'R':'L'));if(Math.abs(t.vy)>Math.abs(t.vx)*.6)d.push(t.vy>0?'به پایین':'به بالا')}
+  return (t.sp<.3?'ثابت':t.sp<1?'آهسته':'سریع')+(d.length?' — '+d.join(' و '):'');
+}
+
+/* کارت‌ها | Cards: ساختن و نمایش کارت‌های اطلاعات (حداکثر هر ۰٫۱۵ ثانیه) */
+const card=(t,L)=>L.length?`<div class="card"><b>${t}</b>${L.map(l=>`<div><span>${l[0]}:</span> ${l[1]}</div>`).join('')}</div>`:'';
+let lastInfo=0;
+function showInfo(fc,bd,hands,live,w,h){
+  const now=performance.now();if(live&&now-lastInfo<150)return;lastInfo=now;
+  let html='';const mv=[];
+  if(fc){
+    const fi=faceInfo(fc,w,h);
+    html+=card('سر و چهره'+(last.face.length>1?` (${last.face.length} نفر)`:''),fi.head)+card('چشم و پلک',fi.eyes)+card('لب و فک',fi.mouth);
+    if(live){const t=track(HF,fc.box,now,fi.yaw);mv.push(['سر',moveText(t)]);
+      if(t){mv.push(['نزدیک/دور شدن',t.zr>.3?'نزدیک می‌شود':t.zr<-.3?'دور می‌شود':'ثابت']);mv.push(['چرخش سر',Math.abs(t.yr)>40?'می‌چرخد به '+sc(t.yr>0?'R':'L'):'ثابت'])}}
+  }
+  if(bd){html+=card('بدن',bodyInfo(bd,w,h));if(live&&!fc){const t=track(HF,bd.box,now);mv.push(['بدن',moveText(t)]);if(t)mv.push(['نزدیک/دور شدن',t.zr>.3?'نزدیک می‌شود':t.zr<-.3?'دور می‌شود':'ثابت'])}}
+  hands.forEach((hd,i)=>{html+=card('دست '+(hands.length>1?(i+1):'')+' و انگشت',handInfo(hd,w,h))});
+  if(live&&hands[0])mv.push(['دست',moveText(track(HH,hands[0].box,now))]);else HH.length=0;
+  if(live&&!fc&&!bd)HF.length=0;
+  html+=card('حرکت',mv);
+  $('info').innerHTML=html||'<div class="card">چیزی پیدا نشد.</div>';
+}
+
+/* کشیدن نتیجه | Render: تصویر (آینه‌ای برای دوربین) را می‌کشد و روی آن کادرها، چهره، دست و اسکلت را علامت می‌زند */
 function render(){
   if(!base)return;
-  const c=$('view'),x=c.getContext('2d'),w=base.videoWidth||base.width,h=base.videoHeight||base.height;
-  c.width=w;c.height=h;x.drawImage(base,0,0,w,h);
+  const live=base===$('vid');mir=live&&$('cMirror').checked;
+  const c=$('view'),x=c.getContext('2d'),w=base.videoWidth||base.width,h=base.videoHeight||base.height,X=v=>mir?w-v:v;
+  c.width=w;c.height=h;x.save();if(mir){x.translate(w,0);x.scale(-1,1)}x.drawImage(base,0,0,w,h);x.restore();
   if(!last)return;
-  const k=Math.max(1,w/(c.clientWidth||w));
+  const k=Math.max(1,w/(c.clientWidth||w)),bx=b=>[mir?w-b[0]-b[2]:b[0],b[1],b[2],b[3]];
   x.lineWidth=2.5*k;x.font=`${14*k}px Tahoma`;
-  let nF=0,nB=0,nP=0;
-  if($('cFace').checked)for(const f of last.face){box(x,f.box,'#2ecc71','چهره '+Math.round(f.score*100)+'٪');nF++}
+  let nF=0,nB=0,nP=0,nH=0;const big=last.face.slice().sort((a,b)=>b.box[2]*b.box[3]-a.box[2]*a.box[3]);
+  for(const f of big){
+    if($('cFace').checked){box(x,bx(f.box),'#2ecc71','چهره '+Math.round(f.score*100)+'٪');nF++}
+    else if($('cDetail').checked)nF++;
+    if($('cDetail').checked&&f.mesh&&f.mesh.length>=468){
+      x.lineWidth=1.6*k;for(const [ids,col] of POLY)poly(x,ids.map(i=>f.mesh[i]),col,X);
+      if(f.mesh.length>=478){x.strokeStyle='#7cfc00';for(const i of [468,473]){x.beginPath();x.arc(X(f.mesh[i][0]),f.mesh[i][1],D(f.mesh[i],f.mesh[i+1]),0,7);x.stroke()}}
+      x.lineWidth=2.5*k;
+    }
+  }
   if($('cBody').checked)for(const b of last.body){
     const q={};for(const p of b.keypoints)if(p.score>0.3)q[p.part]=p.position;
     x.strokeStyle='#4aa3ff';x.beginPath();
-    for(const [a,z] of LINKS)if(q[a]&&q[z]){x.moveTo(q[a][0],q[a][1]);x.lineTo(q[z][0],q[z][1])}
+    for(const [a,z] of LINKS)if(q[a]&&q[z]){x.moveTo(X(q[a][0]),q[a][1]);x.lineTo(X(q[z][0]),q[z][1])}
     x.stroke();x.fillStyle='#4aa3ff';
-    for(const p in q){x.beginPath();x.arc(q[p][0],q[p][1],x.lineWidth*1.6,0,7);x.fill()}
+    for(const p in q){x.beginPath();x.arc(X(q[p][0]),q[p][1],x.lineWidth*1.6,0,7);x.fill()}
     nB++;
   }
-  if($('cPerson').checked)for(const o of last.object)if(o.label==='person'){box(x,o.box,'#ffa94d','انسان '+Math.round(o.score*100)+'٪');nP++}
-  $('nF').textContent=nF;$('nB').textContent=nB;$('nP').textContent=nP;
+  const hands=$('cHand').checked?last.hand||[]:[];
+  for(const hd of hands){
+    if(hd.annotations){x.lineWidth=2*k;for(const [fn] of FN)if(hd.annotations[fn])poly(x,[hd.annotations.palm[0],...hd.annotations[fn]],'#ff9f1c',X)}
+    x.fillStyle='#ffe066';for(const p of hd.keypoints||[]){const q=p.position||p;x.beginPath();x.arc(X(q[0]),q[1],x.lineWidth*1.1,0,7);x.fill()}
+    x.lineWidth=2.5*k;nH++;
+  }
+  if($('cPerson').checked)for(const o of last.object)if(o.label==='person'){box(x,bx(o.box),'#ffa94d','انسان '+Math.round(o.score*100)+'٪');nP++}
+  $('nF').textContent=nF;$('nB').textContent=nB;$('nP').textContent=nP;$('nH').textContent=nH;
+  showInfo(big[0],$('cBody').checked?last.body[0]:null,hands,live,w,h);
+}
+
+/* گزینه‌ها | Options: هر گزینه‌ای که خاموش باشد، مدلش اجرا نمی‌شود (سرعت بیشتر روی گوشی) */
+function applyOpts(){
+  const c=human.config,d=$('cDetail').checked;
+  c.face.enabled=$('cFace').checked||d;c.face.mesh.enabled=c.face.iris.enabled=d;
+  c.body.enabled=$('cBody').checked;c.hand.enabled=$('cHand').checked;c.object.enabled=$('cPerson').checked;
 }
 
 /* حلقه دوربین | Camera Loop: هر بار یک فریم می‌گیرد، تشخیص می‌دهد و نشان می‌دهد */
@@ -180,7 +332,7 @@ async function loop(){
   const v=$('vid');
   if(v.readyState>=2&&!busy){
     busy=true;
-    try{base=v;last=await detect(v);render()}catch(e){say('خطا: '+e.message)}
+    try{const t0=performance.now();base=v;last=await detect(v);render();$('nS').textContent=(fps=fps*.7+300/(performance.now()-t0)).toFixed(1)}catch(e){say('خطا: '+e.message)}
     busy=false;
   }
   requestAnimationFrame(loop);
@@ -194,7 +346,7 @@ async function keepAwake(on){
 /* دوربین | Camera: روشن و خاموش کردن دوربین (روی گوشی با کیفیت کمتر برای سرعت بیشتر) */
 function stopCam(){
   running=false;if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=null;$('bStop').disabled=$('bFlip').disabled=true;keepAwake(false);
+  HF.length=HH.length=0;stream=null;$('bStop').disabled=$('bFlip').disabled=true;keepAwake(false);
 }
 async function startCam(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('این مرورگر یا آدرس اجازه‌ی دوربین نمی‌دهد (آدرس باید https یا localhost باشد).');return}
@@ -222,10 +374,11 @@ async function usePhoto(file){
 /* رویدادها | Events: وصل کردن دکمه‌ها به کارها (و خاموش شدن دوربین وقتی برنامه کنار می‌رود) */
 $('bCam').onclick=startCam;
 $('bStop').onclick=()=>{stopCam();say('دوربین خاموش شد.')};
-$('bFlip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
+$('bFlip').onclick=()=>{facing=facing==='user'?'environment':'user';$('cMirror').checked=facing==='user';startCam()};
 $('bRetry').onclick=boot;
 $('fPic').onchange=e=>{if(e.target.files[0])usePhoto(e.target.files[0]);e.target.value=''};
-for(const id of ['cFace','cBody','cPerson'])$(id).onchange=render;
+/* تغییر گزینه | Option Change: برای عکس دوباره تشخیص می‌دهد، برای دوربین خودش در فریم بعد اعمال می‌شود */
+for(const id of ['cFace','cDetail','cBody','cHand','cPerson','cMirror'])$(id).onchange=async()=>{if(base&&base!==$('vid')){last=await detect(base);}render()};
 document.onvisibilitychange=()=>{if(document.hidden&&running){stopCam();say('برای صرفه‌جویی در باتری دوربین خاموش شد؛ دوباره باز کنید.')}};
 
 /* شروع | Startup: ثبت ذخیره‌ی آفلاین و شروع دانلود */
