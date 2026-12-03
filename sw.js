@@ -1,6 +1,5 @@
-/* ذخیره آفلاین | Offline Cache: همه فایل‌ها بار اول ذخیره می‌شوند تا بعدش بدون اینترنت کار کند */
-const V='fd-v1',F=['./','index.html','human.js'];
-for(const m of ['blazeface','facemesh','movenet-lightning','centernet'])F.push(`models/${m}.json`,`models/${m}.bin`);
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+/* ذخیره آفلاین | Offline Cache: خود صفحه را نگه می‌دارد؛ فایل‌های بزرگ را خود برنامه موقع دانلود ذخیره می‌کند */
+const V='fd-v2';
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request))));
