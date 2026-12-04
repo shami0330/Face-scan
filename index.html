@@ -4,102 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10151f">
-<title>تشخیص چهره و بدن</title>
+<title>فیلم به انیمیشن مانکن</title>
 <style>
 /* ---- ۱ ظاهر | 1 Styles ---- */
-/* صفحه | Page: رنگ‌ها و چیدمان کلی (با فاصله از لبه‌ی گوشی) */
+/* صفحه | Page: رنگ‌ها و چیدمان کلی */
 :root{color-scheme:dark}
-*{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0 auto;background:#10151f;color:#e8edf5;font:16px Tahoma,system-ui,sans-serif;max-width:900px;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 h1{font-size:20px;margin:4px 0 10px}
-/* دکمه‌ها | Buttons: دکمه‌های بزرگ برای لمس با انگشت */
-.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px}
-button,label.btn{background:#2d6cdf;color:#fff;border:0;border-radius:12px;min-height:48px;padding:8px 14px;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+h2{font-size:16px;margin:0 0 8px;color:#7cc4ff}
+.card{background:#1a2233;border-radius:14px;padding:12px;margin-bottom:10px}
+/* دکمه و فرم | Buttons & Forms: بزرگ برای لمس با انگشت */
+button,label.btn{background:#2d6cdf;color:#fff;border:0;border-radius:12px;min-height:48px;padding:8px 16px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 button.gray{background:#3a4560}
 button:disabled,label.off{opacity:.45;pointer-events:none}
-/* گزینه‌ها | Options: سه گزینه به شکل قرص */
-.opts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.opts label{display:flex;align-items:center;gap:6px;background:#1a2233;border-radius:22px;padding:10px 14px;flex:1 1 auto;justify-content:center}
-.opts input{width:20px;height:20px}
-/* صحنه | Stage: جای نمایش تصویر و کادرها */
-.stage{background:#000;border-radius:12px;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:center}
-canvas{width:100%;max-height:62vh;object-fit:contain;display:block}
-/* بارگذاری | Loading: نوار پیشرفت دانلود و چرخنده */
-#ld{height:10px;background:#1a2233;border-radius:6px;overflow:hidden;margin-top:10px}
-#pb{display:block;height:100%;width:0;background:#4aa3ff;transition:width .2s}
-#hint{font-size:14px;color:#ffd27a;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.row label{display:flex;align-items:center;gap:6px}
+input[type=number]{width:80px;background:#10151f;color:#fff;border:1px solid #3a4560;border-radius:8px;padding:8px;font:inherit}
+input[type=checkbox]{width:20px;height:20px}
+input[type=range]{flex:1;min-width:140px}
+.opt{background:#10151f;border-radius:12px;padding:10px 12px;flex:1 1 240px}
+.opt small{display:block;color:#9fb0c9}
+/* نوار پیشرفت | Progress: دانلود و پردازش */
+.bar{height:12px;background:#10151f;border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;width:0;background:#4aa3ff;transition:width .2s}
+#pg i{background:#2ecc71}
+#st{color:#9fb0c9;min-height:24px;margin:6px 0}
 .sp::before{content:'';display:inline-block;width:14px;height:14px;border:2px solid #4aa3ff;border-top-color:transparent;border-radius:50%;animation:r 1s linear infinite;margin-inline-end:8px;vertical-align:-2px}
 @keyframes r{to{transform:rotate(360deg)}}
-/* کارت‌های اطلاعات | Info Cards: نمایش زنده‌ی حرکت چهره، چشم، لب، بدن و دست */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:10px}
-.card{background:#1a2233;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.7}
-.card b{display:block;color:#7cc4ff;margin-bottom:2px}
-.card span{color:#9fb0c9}
-.note{font-size:13px;color:#9fb0c9;margin-top:8px}
-/* وضعیت | Status: پیام‌ها و شمارش */
-#st{margin:10px 0;color:#9fb0c9;min-height:24px}
-.cnt{display:flex;gap:8px;flex-wrap:wrap}
-.cnt span{background:#1a2233;border-radius:10px;padding:8px 12px;flex:1 1 auto;text-align:center}
+/* تصویر | Media: فیلم، قاب پردازش و مانکن */
+video,#frm{max-width:100%;max-height:220px;border-radius:10px;background:#000}
+#stage{background:radial-gradient(#2a3550,#0c1018);border-radius:12px;height:min(62vh,460px);position:relative;overflow:hidden}
+#c3{width:100%;height:100%;display:block}
+.note{font-size:13px;color:#9fb0c9;line-height:1.7}
 </style>
 </head>
 <body>
-<h1>تشخیص انسان، چهره و بدن (آفلاین)</h1>
+<h1>فیلم به انیمیشن مانکن (بلندر و گودو)</h1>
 
-<!-- دکمه‌ها | Buttons: شروع و توقف دوربین، انتخاب عکس (تا آماده شدن مدل‌ها خاموش‌اند) -->
-<div class="bar">
-  <button id="bCam" disabled>باز کردن دوربین</button>
-  <label class="btn off" id="pickL">انتخاب عکس<input id="fPic" type="file" accept="image/*" hidden disabled></label>
-  <button id="bFlip" class="gray" disabled>عوض کردن دوربین</button>
-  <button id="bStop" class="gray" disabled>توقف</button>
+<!-- ۱ فیلم | 1 Video: انتخاب فیلم و تعداد فریم -->
+<div class="card">
+  <h2>۱) فیلم</h2>
+  <div class="row"><label class="btn off" id="pickL">انتخاب فیلم<input id="fVid" type="file" accept="video/*" hidden disabled></label><span id="vinfo" class="note">هنوز فیلمی انتخاب نشده.</span></div>
+  <video id="vid" playsinline muted controls preload="auto" hidden></video>
+  <div class="row"><label>تعداد فریم <input type="range" id="rN" min="30" max="60" value="30"> <b id="vN">30</b></label></div>
+  <div class="row"><label>از ثانیه <input type="number" id="tA" step="0.1" min="0" value="0"></label><label>تا ثانیه <input type="number" id="tB" step="0.1" min="0" value="0"></label></div>
 </div>
 
-<!-- گزینه‌ها | Options: روشن و خاموش کردن هر نوع تشخیص -->
-<div class="opts">
-  <label><input type="checkbox" id="cFace" checked> کادر چهره</label>
-  <label><input type="checkbox" id="cDetail" checked> چشم، لب و فک</label>
-  <label><input type="checkbox" id="cBody" checked> بدن (اسکلت)</label>
-  <label><input type="checkbox" id="cHand" checked> انگشت‌ها</label>
-  <label><input type="checkbox" id="cPerson" checked> انسان</label>
-  <label><input type="checkbox" id="cMirror" checked> آینه</label>
+<!-- ۲ خروجی | 2 Output: چه چیزهایی در فایل باشد -->
+<div class="card">
+  <h2>۲) خروجی</h2>
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="cBody" checked><span>اسکلت بدن<small>ستون فقرات، دست‌ها، پاها</small></span></label>
+    <label class="opt"><input type="checkbox" id="cHands" checked><span>دست و انگشت‌ها (جدا)<small>مچ و ۱۵ مفصل انگشت هر دست</small></span></label>
+    <label class="opt"><input type="checkbox" id="cFace" checked><span>حالت چهره<small>ابرو، چشم، پلک، دهان، فک و سر</small></span></label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="cOne" checked> همه در یک فایل (اگر خاموش باشد، برای هر مورد یک فایل جدا)</label>
+    <label><input type="checkbox" id="cRoot" checked> حرکت کل بدن در فضا</label>
+    <label><input type="checkbox" id="cUpper"> فیلم فقط نیمه‌ی بالای بدن را نشان می‌دهد (پاها نادیده گرفته شود؛ معمولاً خودکار تشخیص می‌دهد)</label>
+  </div>
+  <div class="row"><label><input type="checkbox" id="cBvh"> BVH (اسکلت، برای ریتارگت روی مدل دلخواه)</label><label><input type="checkbox" id="cArk"> منحنی‌های حالت چهره ARKit (CSV و JSON)</label><label>فریم بر ثانیه <input type="number" id="nFps" value="30" min="10" max="60"></label></div>
+  <div class="row"><label>شدت عمق (جلو و عقب) <input type="range" id="rZ" min="0" max="100" value="80"> <b id="vZ">80</b>٪</label></div>
+  <div class="row"><label>هموارسازی <input type="range" id="rS" min="0" max="100" value="40"> <b id="vS">40</b>٪</label></div>
+  <div class="row"><button id="bGo" disabled>شروع پردازش</button><button id="bDl" class="gray" disabled>دانلود (GLB)</button></div>
+  <div id="ld" class="bar"><i id="pb"></i></div>
+  <div id="pg" class="bar" hidden><i id="pp"></i></div>
+  <div id="st" class="sp">در حال آماده‌سازی…</div>
+  <button id="bRetry" hidden>تلاش دوباره</button>
+  <canvas id="frm" width="320" height="180" hidden></canvas>
 </div>
 
-<!-- صحنه | Stage: تصویر دوربین یا عکس همراه کادرها -->
-<div class="stage"><canvas id="view" width="640" height="360"></canvas></div>
-<video id="vid" playsinline muted hidden></video>
-
-<!-- بارگذاری و وضعیت | Loading & Status: نوار دانلود، پیام و تعداد پیدا شده‌ها -->
-<div id="ld"><i id="pb"></i></div>
-<div id="hint" hidden>دانلود فقط بار اول است؛ بعدش بدون اینترنت هم کار می‌کند.</div>
-<div id="st" class="sp">در حال آماده‌سازی…</div>
-<button id="bRetry" hidden>تلاش دوباره</button>
-<div class="cnt"><span>چهره: <b id="nF">0</b></span><span>بدن: <b id="nB">0</b></span><span>انسان: <b id="nP">0</b></span><span>دست: <b id="nH">0</b></span><span>سرعت: <b id="nS">0</b></span></div>
-<div id="info" class="grid"></div>
-<div class="note">چپ و راست همان‌طور است که روی صفحه می‌بینید. درصدها و زاویه‌ها تقریبی‌اند.</div>
+<!-- ۳ پیش‌نمایش | 3 Preview: پخش انیمیشن روی مانکن -->
+<div class="card">
+  <h2>۳) پیش‌نمایش روی مانکن</h2>
+  <div id="stage"><canvas id="c3"></canvas></div>
+  <div class="row"><button id="bPlay" disabled>پخش</button><input type="range" id="sl" min="0" max="1" step="0.001" value="0" disabled><span id="tm" class="note">0.00 / 0.00</span></div>
+  <div class="note">با کشیدن انگشت یا ماوس، مانکن را بچرخانید. برای مدل دلخواه: در گودو با Humanoid BoneMap، در بلندر با BVH یا افزونه‌ی ریتارگت، در آنریل با IK Retargeter؛ منحنی‌های ARKit برای صورت‌های دارای بلندشیپ. فایل GLB را در بلندر (File ▸ Import ▸ glTF) یا گودو (کشیدن فایل داخل پروژه) باز کنید. نام استخوان‌ها مطابق پروفایل Humanoid گودو است.</div>
+</div>
 
 <script>
 /* ---- ۲ برنامه | 2 App ---- */
-/* ابزار کوچک | Helpers: پیدا کردن عنصر، نوشتن پیام (با چرخنده)، خاموش/روشن کردن دکمه‌ها */
+/* ابزار کوچک | Helpers: پیدا کردن عنصر، نوشتن پیام (با چرخنده)، ریاضی ساده */
 const $=id=>document.getElementById(id);
 function say(t,spin){const s=$('st');s.textContent=t;s.classList.toggle('sp',!!spin)}
-function setReady(on){$('bCam').disabled=!on;$('fPic').disabled=!on;$('pickL').classList.toggle('off',!on)}
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),RAD=Math.PI/180;
+const pct=(a,p)=>{const s=a.filter(Number.isFinite).sort((x,y)=>x-y);return s.length?s[Math.min(s.length-1,Math.floor(p*(s.length-1)))]:0};
 
-/* فایل‌های لازم | Needed Files: کتابخانه و مدل‌ها با حجم تقریبی (برای درصد دانلود) */
-const FILES=[['human.js',1583774],['models/blazeface.json',79038],['models/facemesh.json',95845],['models/facemesh.bin',1477958],['models/iris.json',122025],['models/iris.bin',2599092],['models/handtrack.json',602812],['models/handtrack.bin',2964837],['models/handlandmark-lite.json',83013],['models/handlandmark-lite.bin',2023432],['models/blazeface.bin',538928],['models/movenet-lightning.json',161813],['models/movenet-lightning.bin',4650216],['models/centernet.json',201673],['models/centernet.bin',4030290]];
+/* فایل‌های لازم | Needed Files: کتابخانه‌ها و مدل‌ها با حجم تقریبی (برای درصد دانلود) */
+const FILES=[['human.js',1583774],['lib3d.js',956803],['models/blazeface.json',79038],['models/blazeface.bin',538928],['models/facemesh.json',95845],['models/facemesh.bin',1477958],['models/iris.json',122025],['models/iris.bin',2599092],['models/handtrack.json',602812],['models/handtrack.bin',2964837],['models/handlandmark-full.json',82231],['models/handlandmark-full.bin',5431368],['models/blazepose-full.json',157328],['models/blazepose-full.bin',6339202],['models/blazepose-detector.json',134678],['models/blazepose-detector.bin',5928856]];
 const TOTAL=FILES.reduce((a,f)=>a+f[1],0),BLOBS=new Map();
-let got=0,fresh=false,human=null;
+let got=0,fresh=false,human=null,T=null;
 
-/* نوار دانلود | Download Progress: درصد و مگابایت را روی نوار و پیام نشان می‌دهد */
+/* نوار دانلود | Download Progress: درصد و مگابایت را نشان می‌دهد */
 const mb=n=>(n/1048576).toFixed(1);
 function onBytes(n,cached){
   got+=n;if(!cached)fresh=true;
-  const p=Math.min(100,Math.round(got/TOTAL*100));$('pb').style.width=p+'%';$('hint').hidden=!fresh;
-  say((fresh?'در حال دانلود':'در حال خواندن از حافظه')+` ${p}٪ (${mb(got)} از ${mb(TOTAL)} مگابایت)`,true);
+  const p=Math.min(100,Math.round(got/TOTAL*100));$('pb').style.width=p+'%';
+  say((fresh?'در حال دانلود (فقط بار اول؛ بعدش آفلاین کار می‌کند)':'در حال خواندن از حافظه')+` ${p}٪ (${mb(got)} از ${mb(TOTAL)} مگابایت)`,true);
 }
-
-/* گرفتن فایل | Get File: اول از حافظه‌ی گوشی، اگر نبود دانلود با نوار پیشرفت و ذخیره برای دفعه‌ی بعد */
+/* گرفتن فایل | Get File: اول از حافظه، اگر نبود دانلود با نوار پیشرفت و ذخیره برای دفعه‌ی بعد */
 async function getFile(path){
-  let cache=null;try{cache=await caches.open('fd-v3')}catch(e){}
+  let cache=null;try{cache=await caches.open('fd-v4')}catch(e){}
   const hit=cache&&await cache.match(path);
   if(hit){const b=await hit.blob();onBytes(b.size,true);return b}
   const r=await fetch(path);if(!r.ok)throw new Error(path+' ('+r.status+')');
@@ -109,277 +115,371 @@ async function getFile(path){
   if(cache)try{await cache.put(path,new Response(b))}catch(e){}
   return b;
 }
+const loadScript=name=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=URL.createObjectURL(BLOBS.get(name));s.onload=ok;s.onerror=()=>no(new Error(name));document.head.appendChild(s)});
 
-/* موتور تشخیص | Detection Engine: مدل‌ها از فایل‌های بالا خوانده می‌شوند و دوباره دانلود نمی‌شوند */
+/* موتور تشخیص | Detection Engine: بدن سه‌بعدی، دست، چهره با عنبیه؛ بدون حافظه‌ی فریم قبل (هر فریم مستقل) */
 function makeEngine(){
   const f0=window.fetch.bind(window);
   window.fetch=(u,o)=>{const k=String(u.url||u).split('?')[0];
     for(const [p,b] of BLOBS)if(k.endsWith('/'+p))return Promise.resolve(new Response(b,{headers:{'Content-Type':p.endsWith('.json')?'application/json':'application/octet-stream'}}));
     return f0(u,o)};
   human=new Human.Human({
-    modelBasePath:'./models/',backend:'webgl',debug:false,
-    face:{enabled:true,detector:{rotation:false,maxDetected:5,minConfidence:0.5},mesh:{enabled:true},iris:{enabled:true},description:{enabled:false},emotion:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false}},
-    body:{enabled:true,modelPath:'movenet-lightning.json',maxDetected:5},
-    object:{enabled:true,modelPath:'centernet.json',minConfidence:0.4,maxDetected:10},
-    hand:{enabled:true,maxDetected:2,minConfidence:0.5,detector:{modelPath:'handtrack.json'},skeleton:{modelPath:'handlandmark-lite.json'}},gesture:{enabled:false},segmentation:{enabled:false},filter:{enabled:true}
+    modelBasePath:'./models/',backend:new URLSearchParams(location.search).get('backend')||'webgl',debug:false,cacheSensitivity:0,wasmPath:'./wasm/',
+    face:{enabled:true,detector:{rotation:false,maxDetected:1,minConfidence:0.4},mesh:{enabled:true},iris:{enabled:true},description:{enabled:false},emotion:{enabled:false},antispoof:{enabled:false},liveness:{enabled:false}},
+    body:{enabled:true,modelPath:'blazepose-full.json',detector:{modelPath:'blazepose-detector.json'},maxDetected:1,minConfidence:0.3},
+    hand:{enabled:true,maxDetected:2,minConfidence:0.35,detector:{modelPath:'handtrack.json'},skeleton:{modelPath:'handlandmark-full.json'}},
+    object:{enabled:false},gesture:{enabled:false},segmentation:{enabled:false},filter:{enabled:false}
   });
 }
 
 /* راه‌اندازی | Boot: دانلود، راه‌اندازی مدل‌ها و روشن شدن دکمه‌ها */
 async function boot(){
-  setReady(false);$('bRetry').hidden=true;$('ld').hidden=false;got=0;fresh=false;$('pb').style.width='0';say('در حال آماده‌سازی…',true);
+  $('bRetry').hidden=true;$('ld').hidden=false;got=0;fresh=false;$('pb').style.width='0';say('در حال آماده‌سازی…',true);
   try{
     for(const [p] of FILES)BLOBS.set(p,await getFile(p));
-    if(!human){
-      await new Promise((ok,no)=>{const s=document.createElement('script');s.src=URL.createObjectURL(BLOBS.get('human.js'));s.onload=ok;s.onerror=()=>no(new Error('human.js'));document.head.appendChild(s)});
-      makeEngine();
-    }
+    if(!human){await loadScript('human.js');await loadScript('lib3d.js');T=window.TL;makeEngine();initViewer()}
     $('pb').style.width='100%';say('در حال راه‌اندازی مدل‌ها…',true);
     await human.load();
-    $('ld').hidden=$('hint').hidden=true;setReady(true);say('مدل‌ها آماده‌اند. عکس انتخاب کنید یا دوربین را باز کنید.');
+    $('ld').hidden=true;$('fVid').disabled=false;$('pickL').classList.remove('off');say('آماده‌ایم. یک فیلم انتخاب کنید.');
   }catch(e){$('ld').hidden=true;say('دانلود کامل نشد ('+e.message+'). اینترنت را بررسی کنید.');$('bRetry').hidden=false}
 }
 
-/* حافظه برنامه | App State: دوربین روشن است؟ چه چیزی پشت کادرها کشیده شود؟ آخرین نتیجه چه بود؟ */
-let fps=0,stream=null,running=false,facing='user',busy=false,base=null,last=null,wl=null;
-
-/* تشخیص امن | Safe Detect: اگر کارت گرافیک جواب نداد، با پردازنده معمولی ادامه می‌دهد */
-async function detect(src){
-  applyOpts();
-  try{return await human.detect(src)}
-  catch(e){
-    if(human.config.backend==='cpu')throw e;
-    human.config.backend='cpu';await human.init();return await human.detect(src);
+/* ---- ۳ مانکن | 3 Mannequin ---- */
+/* ساختن مانکن | Build Mannequin: استخوان‌ها با نام‌های Humanoid گودو (به‌علاوه‌ی استخوان‌های صورت) و قطعات بدن چسبیده به آن‌ها */
+const REST={},PARENT={},ORDER=[],OFF={};
+function defineRig(){
+  const add=(n,p,o)=>{ORDER.push(n);PARENT[n]=p;OFF[n]=o.slice()};
+  add('Hips',null,[0,.95,0]);add('Spine','Hips',[0,.10,0]);add('Chest','Spine',[0,.16,0]);add('Neck','Chest',[0,.20,0]);add('Head','Neck',[0,.09,0]);add('Jaw','Head',[0,.075,-.01]);
+  for(const [S,sx,s] of [['Left',1,'L'],['Right',-1,'R']]){
+    add(S+'Eye','Head',[sx*.032,.125,.082]);add('Lid_'+s,'Head',[sx*.032,.125,.082]);
+    add('Brow_'+s+'_In','Head',[sx*.015,.150,.090]);add('Brow_'+s+'_Out','Head',[sx*.047,.145,.086]);add('MouthCorner_'+s,'Head',[sx*.030,.053,.086]);
+    add(S+'Shoulder','Chest',[sx*.04,.17,0]);add(S+'UpperArm',S+'Shoulder',[sx*.14,0,0]);add(S+'LowerArm',S+'UpperArm',[sx*.28,0,0]);add(S+'Hand',S+'LowerArm',[sx*.25,0,0]);
+    add(S+'UpperLeg','Hips',[sx*.09,-.05,0]);add(S+'LowerLeg',S+'UpperLeg',[0,-.43,0]);add(S+'Foot',S+'LowerLeg',[0,-.42,0]);add(S+'Toes',S+'Foot',[0,-.035,.11]);
+    REST[S+'UpperArm']=new T.Vector3(sx,0,0);REST[S+'LowerArm']=REST[S+'UpperArm'];REST[S+'UpperLeg']=new T.Vector3(0,-1,0);REST[S+'LowerLeg']=REST[S+'UpperLeg'];REST[S+'Foot']=new T.Vector3(0,-.035,.11).normalize();
+    const td=new T.Vector3(sx*.55,-.1,.83).normalize();
+    const tl=[.04,.032,.026];['Metacarpal','Proximal','Distal'].forEach((n,i)=>{add(S+'Thumb'+n,i?S+'Thumb'+['Metacarpal','Proximal'][i-1]:S+'Hand',i?td.clone().multiplyScalar(tl[i-1]).toArray():[sx*.02,-.005,.03]);REST[S+'Thumb'+n]=td});
+    for(const [f,base,len] of [['Index',[.09,0,.03],[.04,.025,.02]],['Middle',[.095,0,.005],[.045,.028,.02]],['Ring',[.09,0,-.02],[.04,.025,.02]],['Little',[.08,0,-.04],[.03,.02,.018]]])
+      ['Proximal','Intermediate','Distal'].forEach((n,i)=>{add(S+f+n,i?S+f+['Proximal','Intermediate'][i-1]:S+'Hand',i?[sx*len[i-1],0,0]:[sx*base[0],base[1],base[2]]);REST[S+f+n]=new T.Vector3(sx,0,0)});
   }
 }
-
-/* ابزار ریاضی | Math Helpers: فاصله‌ی دو نقطه، محدود کردن عدد، درصد، تبدیل به درجه */
-const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),pc=v=>Math.round(cl(v)*100),DEG=180/Math.PI;
-let mir=false;
-/* چپ و راست روی صفحه | Screen Side: چپ و راست تصویر اصلی را با حالت آینه هماهنگ می‌کند */
-const sc=r=>r==='L'?(mir?'راست':'چپ'):(mir?'چپ':'راست');
-
-/* کادر | Box: کشیدن یک کادر رنگی با برچسب (اندازه‌ی نوشته با اندازه‌ی نمایش روی گوشی هماهنگ است) */
-function box(x,b,color,text){
-  x.strokeStyle=color;x.strokeRect(b[0],b[1],b[2],b[3]);
-  const fs=parseFloat(x.font),h=fs*1.6,w=x.measureText(text).width+fs*0.7,ty=Math.max(0,b[1]-h);
-  x.fillStyle=color;x.fillRect(b[0],ty,w,h);
-  x.fillStyle='#000';x.textBaseline='middle';x.textAlign='left';x.fillText(text,b[0]+fs*0.35,ty+h/2);
-}
-
-/* خطوط اسکلت و صورت | Skeleton & Face Lines: کدام نقطه‌ها به هم وصل می‌شوند */
-const LINKS=[['leftShoulder','rightShoulder'],['leftShoulder','leftElbow'],['leftElbow','leftWrist'],['rightShoulder','rightElbow'],['rightElbow','rightWrist'],['leftShoulder','leftHip'],['rightShoulder','rightHip'],['leftHip','rightHip'],['leftHip','leftKnee'],['leftKnee','leftAnkle'],['rightHip','rightKnee'],['rightKnee','rightAnkle']];
-const POLY=[[[33,160,159,158,133,153,145,144,33],'#00e5ff'],[[362,385,386,387,263,373,374,380,362],'#00e5ff'],[[61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146,61],'#ff6ec7'],[[78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95,78],'#ff6ec7'],[[234,93,132,58,172,136,150,149,176,148,152,377,400,378,379,365,397,288,361,323,454],'#ffd54a']];
-const FN=[['thumb','شست'],['index','اشاره'],['middle','میانی'],['ring','حلقه'],['pinky','کوچک']];
-function poly(x,pts,color,X){x.strokeStyle=color;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(X(p[0]),p[1]):x.moveTo(X(p[0]),p[1]));x.stroke()}
-
-/* موقعیت و فاصله | Position & Distance: کجای تصویر است و چقدر به دوربین نزدیک است */
-function where(b,w,h){
-  const cx=b[0]+b[2]/2,px=(mir?w-cx:cx)/w,py=(b[1]+b[3]/2)/h,t=[];
-  if(py<.35)t.push('بالا');else if(py>.65)t.push('پایین');
-  if(px<.35)t.push('چپ');else if(px>.65)t.push('راست');
-  return t.length?t.join(' و '):'وسط تصویر';
-}
-function dist(b,h,f,T){
-  const r=b[3]/h,t0=T||[.5,.28,.14];let t=r>t0[0]?'خیلی نزدیک':r>t0[1]?'نزدیک':r>t0[2]?'متوسط':'دور';
-  if(f&&f.distance){const cm=f.distance*100;t+=cm<100?` (حدود ${Math.round(cm)} سانتی‌متر)`:cm<500?` (حدود ${(cm/100).toFixed(1)} متر)`:' (بیش از ۵ متر)'}return t;
-}
-
-/* چهره | Face Analysis: چرخش سر، چشم و پلک، نگاه، لب و فک از نقطه‌های صورت */
-const BL={closed:false,n:0};
-function faceInfo(f,w,h){
-  const m=f.mesh,head=[['موقعیت',where(f.box,w,h)],['فاصله',dist(f.box,h,f)]],eyes=[],mouth=[];
-  if(!$('cDetail').checked||!m||m.length<468)return {head,eyes,mouth,yaw:0};
-  const yaw=-(f.rotation&&f.rotation.angle?f.rotation.angle.yaw:0)*DEG;
-  const roll=Math.atan2(m[263][1]-m[33][1],m[263][0]-m[33][0])*DEG;
-  const pit=(f.rotation&&f.rotation.angle?f.rotation.angle.pitch:0)*DEG;
-  head.push(['چرخش به چپ/راست',Math.abs(yaw)<12?'مستقیم':`به ${sc(yaw>0?'R':'L')} (${Math.round(Math.abs(yaw))}°)`]);
-  head.push(['بالا/پایین',Math.abs(pit)<12?'مستقیم':`${pit>0?'پایین':'بالا'} (${Math.round(Math.abs(pit))}°)`]);
-  head.push(['کج شدن',Math.abs(roll)<10?'صاف':`به ${sc(roll>0?'R':'L')} (${Math.round(Math.abs(roll))}°)`]);
-  const eR=(D(m[160],m[144])+D(m[158],m[153]))/(2*D(m[33],m[133])),eL=(D(m[385],m[380])+D(m[387],m[373]))/(2*D(m[362],m[263]));
-  const oR=pc((eR-.12)/.18),oL=pc((eL-.12)/.18),closed=oR<25&&oL<25;
-  if(BL.closed&&!closed)BL.n++;BL.closed=closed;
-  eyes.push([`چشم ${sc('L')}`,`${oR<25?'بسته':'باز'} (${oR}٪)`],[`چشم ${sc('R')}`,`${oL<25?'بسته':'باز'} (${oL}٪)`]);
-  eyes.push(['پلک زدن',BL.n+' بار'+(closed?' — الان بسته':'')]);
-  if(oR<25&&oL>60)eyes.push(['چشمک','با چشم '+sc('L')]);else if(oL<25&&oR>60)eyes.push(['چشمک','با چشم '+sc('R')]);
-  if(m.length>=478&&!closed){
-    const g=((m[468][0]-m[33][0])/(m[133][0]-m[33][0])+(m[473][0]-m[362][0])/(m[263][0]-m[362][0]))/2;
-    eyes.push(['نگاه',g<.42?'به '+sc('L'):g>.58?'به '+sc('R'):'وسط']);
-  }
-  const open=D(m[13],m[14])/D(m[61],m[291]),op=pc(open/.9),wr=D(m[61],m[291])/D(m[234],m[454]),jaw=pc(D(m[13],m[14])/D(m[10],m[152])/.3);
-  mouth.push(['دهان',`${op<10?'بسته':op<45?'نیمه‌باز':'باز'} (${op}٪)`]);
-  mouth.push(['لب‌ها',wr>.46?'لبخند':wr<.32?'غنچه':'عادی']);
-  mouth.push(['فک',`${jaw<20?'بسته':jaw<50?'کمی باز':'باز'} (${jaw}٪)`]);
-  return {head,eyes,mouth,yaw};
-}
-
-/* بدن | Body Analysis: شانه‌ها، دست‌ها، خم شدن و دیده شدن پاها */
-function bodyInfo(b,w,h){
-  const k={};for(const p of b.keypoints)if(p.score>0.3)k[p.part]=p.position;
-  const L=[['موقعیت',where(b.box,w,h)],['فاصله',dist(b.box,h,null,[.9,.6,.3])]],ls=k.leftShoulder,rs=k.rightShoulder;
-  if(ls&&rs){
-    const a=ls[0]<rs[0]?ls:rs,z=ls[0]<rs[0]?rs:ls,sw=D(a,z),tilt=Math.atan2(z[1]-a[1],z[0]-a[0])*DEG;
-    L.push(['شانه‌ها',Math.abs(tilt)<6?'صاف':`کج، سمت ${sc(tilt>0?'R':'L')} پایین‌تر`]);
-    for(const s of ['left','right']){
-      const sh=k[s+'Shoulder'],wr=k[s+'Wrist'];if(!wr)continue;
-      const side=sh[0]<(s==='left'?rs:ls)[0]?'L':'R';
-      L.push([`دست ${sc(side)}`,wr[1]<sh[1]?'بالای شانه':wr[1]>sh[1]+sw*0.9?'پایین':'میانه']);
+let man=null,bones={},WP={},LEN={};
+function buildMannequin(){
+  defineRig();man=new T.Group();man.name='Mannequin';const list=[];
+  for(const n of ORDER){const b=new T.Bone();b.name=n;b.position.set(...OFF[n]);bones[n]=b;list.push(b);if(PARENT[n])bones[PARENT[n]].add(b)}
+  man.add(bones.Hips);man.updateMatrixWorld(true);
+  for(const n of ORDER)WP[n]=new T.Vector3().setFromMatrixPosition(bones[n].matrixWorld);
+  const sk=new T.Skeleton(list),V=(x,y,z)=>new T.Vector3(x,y,z),parts=[];
+  /* قطعات | Parts: هر قطعه به یک استخوان وصل می‌شود (وزن کامل) */
+  const P=(bone,g,mat)=>{g.deleteAttribute('uv');const c=g.attributes.position.count,si=new Uint16Array(c*4),sw=new Float32Array(c*4);for(let i=0;i<c;i++){si[i*4]=ORDER.indexOf(bone);sw[i*4]=1}g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));parts.push([mat,g])};
+  const ell=(b,c,rx,ry,rz,m='skin')=>{const g=new T.SphereGeometry(1,20,14);g.applyMatrix4(new T.Matrix4().makeTranslation(c.x,c.y,c.z).multiply(new T.Matrix4().makeScale(rx,ry,rz)));P(b,g,m)};
+  const ball=(b,c,r,m='joint')=>ell(b,c,r,r,r,m);
+  const box=(b,c,x,y,z,m='skin')=>{const g=new T.BoxGeometry(x,y,z);g.translate(c.x,c.y,c.z);P(b,g,m)};
+  const seg=(b,a,e,r,m='skin')=>{const d=e.clone().sub(a),L=d.length(),g=new T.CapsuleGeometry(r,Math.max(.001,L-2*r),4,10);g.applyMatrix4(new T.Matrix4().compose(a.clone().add(e).multiplyScalar(.5),new T.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1)));P(b,g,m)};
+  const A=(n,x,y,z)=>WP[n].clone().add(V(x,y,z));
+  ell('Hips',V(0,.95,0),.16,.10,.10);ell('Spine',V(0,1.06,0),.13,.09,.085);ell('Chest',V(0,1.30,0),.17,.14,.10);seg('Neck',WP.Neck,WP.Head,.038);
+  ell('Head',A('Head',0,.115,0),.085,.11,.10);ell('Head',A('Head',0,.095,.098),.014,.02,.016);ell('Jaw',A('Head',0,.035,.04),.062,.045,.058);
+  ell('Head',A('Head',0,.052,.07),.03,.012,.012,'mouthIn');
+  {const g=new T.CapsuleGeometry(.006,.035,4,8);g.rotateZ(Math.PI/2);g.translate(...A('Head',0,.060,.090).toArray());P('Head',g,'lip');const h=new T.CapsuleGeometry(.0065,.032,4,8);h.rotateZ(Math.PI/2);h.translate(...A('Head',0,.046,.102).toArray());P('Jaw',h,'lip')}
+  for(const [S,s] of [['Left','L'],['Right','R']]){
+    const e=WP[S+'Eye'];ball(S+'Eye',e,.015,'eyeW');
+    {const g=new T.CylinderGeometry(.0075,.0075,.002,16);g.rotateX(Math.PI/2);g.translate(e.x,e.y,e.z+.0148);P(S+'Eye',g,'iris')}
+    {const g=new T.SphereGeometry(.0165,16,8,0,Math.PI*2,0,Math.PI/2);g.rotateX(-75*RAD);g.translate(e.x,e.y,e.z);P('Lid_'+s,g,'skin')}
+    box('Brow_'+s+'_In',WP['Brow_'+s+'_In'],.026,.006,.006,'brow');box('Brow_'+s+'_Out',WP['Brow_'+s+'_Out'],.026,.006,.006,'brow');ball('MouthCorner_'+s,WP['MouthCorner_'+s],.007,'lip');
+    ball(S+'UpperArm',WP[S+'UpperArm'],.045);seg(S+'Shoulder',A('Chest',0,.17,0),WP[S+'UpperArm'],.035);seg(S+'UpperArm',WP[S+'UpperArm'],WP[S+'LowerArm'],.035);ball(S+'LowerArm',WP[S+'LowerArm'],.038);seg(S+'LowerArm',WP[S+'LowerArm'],WP[S+'Hand'],.03);ball(S+'Hand',WP[S+'Hand'],.03);
+    const sx=S==='Left'?1:-1;box(S+'Hand',A(S+'Hand',sx*.05,0,0),.09,.018,.085);
+    for(const f of ['Thumb','Index','Middle','Ring','Little']){
+      const names=f==='Thumb'?['Metacarpal','Proximal','Distal']:['Proximal','Intermediate','Distal'];
+      names.forEach((n,i)=>{const b=S+f+n,nx=names[i+1]?WP[S+f+names[i+1]]:WP[b].clone().add(REST[b].clone().multiplyScalar(f==='Thumb'?.026:.02));seg(b,WP[b],nx,f==='Thumb'?.01:.008)});
     }
-    if(k.leftHip&&k.rightHip){
-      const lean=Math.atan2((ls[0]+rs[0]-k.leftHip[0]-k.rightHip[0])/2,(k.leftHip[1]+k.rightHip[1]-ls[1]-rs[1])/2)*DEG;
-      L.push(['خم شدن بدن',Math.abs(lean)<8?'صاف':`به ${sc(lean>0?'R':'L')} (${Math.round(Math.abs(lean))}°)`]);
+    ball(S+'UpperLeg',WP[S+'UpperLeg'],.06);seg(S+'UpperLeg',WP[S+'UpperLeg'],WP[S+'LowerLeg'],.055);ball(S+'LowerLeg',WP[S+'LowerLeg'],.05);seg(S+'LowerLeg',WP[S+'LowerLeg'],WP[S+'Foot'],.042);ball(S+'Foot',WP[S+'Foot'],.042);
+    box(S+'Foot',A(S+'Foot',0,-.02,.07),.09,.06,.20);box(S+'Toes',A(S+'Toes',0,0,.03),.09,.04,.06);
+  }
+  const MAT={skin:0xd8c3a5,joint:0x8d7b68,eyeW:0xf5f5f5,iris:0x223355,brow:0x3b2a20,lip:0xb5424f,mouthIn:0x3a1218};
+  for(const k in MAT){const gs=parts.filter(p=>p[0]===k).map(p=>p[1]);if(!gs.length)continue;
+    const m=new T.SkinnedMesh(T.mergeGeometries(gs),new T.MeshStandardMaterial({color:MAT[k],roughness:.7,metalness:0,name:'Mat_'+k}));
+    m.name='Mannequin_'+k;m.frustumCulled=false;man.add(m);m.bind(sk)}
+  man.updateMatrixWorld(true);
+}
+/* حالت استراحت | Rest Pose: برگرداندن همه‌ی استخوان‌ها به ژست T (قبل از خروجی گرفتن لازم است) */
+function restPose(){for(const n of ORDER){bones[n].quaternion.identity();bones[n].position.set(...OFF[n])}man.updateMatrixWorld(true)}
+
+/* ---- ۴ تشخیص هر فریم | 4 Per-Frame Detection ---- */
+/* تبدیل مختصات | Coordinates: از تصویر (x راست، y پایین، z دور از دوربین) به مانکن (x چپِ شخص، y بالا، z به سمت دوربین) */
+const toRig=p=>new T.Vector3(p[0],-p[1],-p[2]);
+let ZG=.8;const toRigB=p=>new T.Vector3(p[0],-p[1],-p[2]*ZG);
+/* پیدا کردن دست‌ها | Hands: دست‌ها را به چپ و راست بدن نسبت می‌دهد؛ اگر دستی پیدا نشد، دور مچ را برش می‌دهد و دوباره می‌گردد */
+async function refineHand(cv,wr,H){
+  const s=Math.max(120,H*.4),c=document.createElement('canvas');c.width=c.height=384;
+  c.getContext('2d').drawImage(cv,wr[0]-s/2,wr[1]-s/2,s,s,0,0,384,384);
+  const cf=human.config,mc=cf.hand.minConfidence;cf.face.enabled=cf.body.enabled=false;cf.hand.minConfidence=.15;
+  try{const r=await human.detect(c);return r.hand[0]?r.hand[0].keypoints.map(k=>[wr[0]-s/2+k[0]*s/384,wr[1]-s/2+k[1]*s/384,k[2]*s/384]):null}
+  finally{cf.face.enabled=cf.body.enabled=true;cf.hand.minConfidence=mc}
+}
+const D2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+async function extract(r,cv){
+  const o={body:null,hands:{L:null,R:null},face:null,H:cv.height,ih:cv.height,iw:cv.width},b=r.body[0];
+  const inb=q=>q[0]>=0&&q[0]<=cv.width&&q[1]>=0&&q[1]<=cv.height;
+  if(b){o.body={};for(const p of b.keypoints)if(p.score>0.2&&inb(p.position))o.body[p.part]=p.position.slice(0,3);o.H=b.box[3];o.bs={};for(const p of b.keypoints)o.bs[p.part]=p.score}
+  const wr={L:o.body&&o.body.leftWrist,R:o.body&&o.body.rightWrist},lim=.25*o.H,hs=r.hand.slice();
+  for(const side of ['L','R'])if(wr[side]){let bi=-1,bd=lim;hs.forEach((h,i)=>{if(h&&D2(h.keypoints[0],wr[side])<bd){bd=D2(h.keypoints[0],wr[side]);bi=i}});if(bi>=0){o.hands[side]=hs[bi].keypoints;hs[bi]=null}}
+  if(!o.body){const rest=hs.filter(Boolean).sort((a,b)=>a.keypoints[0][0]-b.keypoints[0][0]);if(rest[0])o.hands.R=rest[0].keypoints;if(rest[1])o.hands.L=rest[1].keypoints}
+  for(const side of ['L','R'])if(!o.hands[side]&&wr[side]&&o.bs[side==='L'?'leftWrist':'rightWrist']>0.4){o.hands[side]=await refineHand(cv,wr[side],o.H);o.refined=(o.refined||0)+(o.hands[side]?1:0)}
+  const f=r.face[0];if(f&&f.mesh&&f.mesh.length>=478){
+    const m=f.mesh,s=D2(m[10],m[152]),fw=D2(m[234],m[454]),yc=(m[13][1]+m[14][1])/2;
+    const ear=(a,b,c,d,e,g)=>(D2(m[a],m[b])+D2(m[c],m[d]))/(2*D2(m[e],m[g]));
+    o.face={ang:f.rotation.angle,ear:[ear(160,144,158,153,33,133),ear(385,380,387,373,362,263)],
+      gx:((m[468][0]-m[33][0])/(m[133][0]-m[33][0])+(m[473][0]-m[362][0])/(m[263][0]-m[362][0]))/2,
+      gy:((m[468][1]-m[159][1])/(m[145][1]-m[159][1])+(m[473][1]-m[386][1])/(m[374][1]-m[386][1]))/2,
+      jaw:D2(m[13],m[14])/s,mw:D2(m[61],m[291])/fw,lift:[(yc-m[61][1])/s,(yc-m[291][1])/s],
+      brow:{R_In:(m[159][1]-m[107][1])/s,R_Out:(m[159][1]-m[70][1])/s,L_In:(m[386][1]-m[336][1])/s,L_Out:(m[386][1]-m[300][1])/s}};
+  }
+  const bk=o.body||{},mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  if(bk.leftShoulder&&bk.rightShoulder){const sc=mid(bk.leftShoulder,bk.rightShoulder);
+    o.rootS={cx:sc[0],cy:sc[1],tp:D2(bk.leftShoulder,bk.rightShoulder)*1.194};
+    if(bk.leftHip&&bk.rightHip){const hc=mid(bk.leftHip,bk.rightHip);o.root={cx:hc[0],cy:hc[1],tp:Math.hypot(sc[0]-hc[0],sc[1]-hc[1])}}}
+  return o;
+}
+/* پر کردن جاهای خالی | Fill Gaps: اگر چیزی در فریمی پیدا نشد، از فریم نزدیک استفاده می‌شود */
+function fillGaps(fr,forceUpper){
+  const miss={body:0,hands:0,face:0},n=fr.length;
+  /* تشخیص فیلم نیمه‌ی بالا | Upper-body Check: اگر نسبت ران به تنه از فریمی به فریم دیگر ثابت نباشد، پاها حدسی‌اند و نادیده گرفته می‌شوند */
+  const rs=[];for(const f of fr){const k=f.body;if(k&&k.leftShoulder&&k.rightShoulder&&k.leftHip&&k.rightHip&&k.leftKnee&&k.rightKnee){const sy=(k.leftShoulder[1]+k.rightShoulder[1])/2,hy=(k.leftHip[1]+k.rightHip[1])/2,ky=(k.leftKnee[1]+k.rightKnee[1])/2;if(hy-sy>1)rs.push((ky-hy)/(hy-sy))}}
+  const legsOK=!forceUpper&&rs.length>=3&&pct(rs,.5)>.5&&pct(rs,.5)<1.1&&pct(rs,.9)-pct(rs,.1)<.25;miss.upperOnly=!legsOK;
+  if(!legsOK)for(const f of fr)if(f.body){f.body=Object.assign({},f.body);for(const key of ['leftHip','rightHip','leftKnee','rightKnee','leftAnkle','rightAnkle','leftFoot','rightFoot','leftHeel','rightHeel'])delete f.body[key];f.root=null}
+  const fwd=(get,set)=>{let last=null;for(const f of fr){const v=get(f);if(v)last=v;else if(last)set(f,last)}let nxt=null;for(let i=n-1;i>=0;i--){const v=get(fr[i]);if(v)nxt=v;else if(nxt)set(fr[i],nxt)}};
+  miss.body=fr.filter(f=>!f.body).length;miss.face=fr.filter(f=>!f.face).length;miss.hands=fr.filter(f=>!f.hands.L&&!f.hands.R).length;
+  const hipN=fr.filter(f=>f.root).length;miss.rootMode=!miss.upperOnly&&hipN>=.7*Math.max(1,fr.filter(f=>f.body).length)?'hip':'shoulder';
+  for(const f of fr)f.rootUse=miss.rootMode==='hip'?f.root:f.rootS;
+  fwd(f=>f.body,(f,v)=>f.body=Object.assign({},v));fwd(f=>f.face,(f,v)=>f.face=v);fwd(f=>f.rootUse,(f,v)=>f.rootUse=v);
+  for(const s of ['L','R'])fwd(f=>f.hands[s],(f,v)=>f.hands[s]=v);
+  const keys=new Set();for(const f of fr)if(f.body)for(const k in f.body)keys.add(k);
+  fr.forEach((f,i)=>{if(!f.body)return;for(const k of keys)if(!f.body[k]){for(let d=1;d<n;d++){const o=(fr[i-d]&&fr[i-d].body&&fr[i-d].body[k])||(fr[i+d]&&fr[i+d].body&&fr[i+d].body[k]);if(o){f.body[k]=o;break}}}});
+  return miss;
+}
+
+/* ---- ۵ حل ژست | 5 Pose Solver ---- */
+/* حل ژست | Solve: جهت‌های تشخیص‌داده‌شده را به چرخش استخوان‌های مانکن تبدیل می‌کند (از ریشه تا نوک انگشت) */
+const axQ=(a,r)=>new T.Quaternion().setFromAxisAngle(a==='x'?new T.Vector3(1,0,0):new T.Vector3(0,0,1),r);
+function basisQ(x,y,z){return new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z))}
+function frameXY(xv,yv){const x=xv.clone().normalize(),y=yv.clone().sub(x.clone().multiplyScalar(yv.dot(x))).normalize();return basisQ(x,y,new T.Vector3().crossVectors(x,y))}
+function frameXZ(xv,zv){const x=xv.clone().normalize(),z=zv.clone().sub(x.clone().multiplyScalar(zv.dot(x))).normalize();return basisQ(x,new T.Vector3().crossVectors(z,x),z)}
+const FING={Thumb:[1,2,3,4],Index:[5,6,7,8],Middle:[9,10,11,12],Ring:[13,14,15,16],Little:[17,18,19,20]};
+function solveFrame(f,cal,root0,opt){
+  const q={},p={},W={},I=new T.Quaternion();
+  const setW=(n,wq)=>{const pw=W[PARENT[n]]||I;q[n]=pw.clone().invert().multiply(wq);W[n]=wq.clone()};
+  const aim=(n,dir)=>{const pw=W[PARENT[n]]||I,l=dir.clone().normalize().applyQuaternion(pw.clone().invert());q[n]=new T.Quaternion().setFromUnitVectors(REST[n],l);W[n]=pw.clone().multiply(q[n])};
+  const k=f.body;
+  if(k&&k.leftShoulder&&k.rightShoulder){
+    const g=n=>toRigB(k[n]),d=(a,b)=>k[a]&&k[b]?toRigB(k[a]).sub(toRigB(k[b])):null,aimN=(n,dir)=>{if(dir)aim(n,dir);else{q[n]=new T.Quaternion();W[n]=(W[PARENT[n]]||I).clone()}};
+    const hasH=k.leftHip&&k.rightHip,sc=g('leftShoulder').add(g('rightShoulder')).multiplyScalar(.5);
+    const up=hasH?sc.clone().sub(g('leftHip').add(g('rightHip')).multiplyScalar(.5)):new T.Vector3(0,1,0);
+    const chestW=frameXY(g('leftShoulder').sub(g('rightShoulder')),up),hipsW=hasH?frameXY(g('leftHip').sub(g('rightHip')),up):chestW;
+    setW('Hips',hipsW);setW('Spine',hipsW.clone().slerp(chestW,.5));setW('Chest',chestW);setW('LeftShoulder',chestW);setW('RightShoulder',chestW);
+    for(const [S,s] of [['Left','left'],['Right','right']]){
+      aimN(S+'UpperArm',d(s+'Elbow',s+'Shoulder'));aimN(S+'LowerArm',d(s+'Wrist',s+'Elbow'));
+      aimN(S+'UpperLeg',d(s+'Knee',s+'Hip'));aimN(S+'LowerLeg',d(s+'Ankle',s+'Knee'));aimN(S+'Foot',d(s+'Foot',s+'Ankle'));
     }
+    const rt=f.rootUse;if(opt.root&&rt&&root0){const mpp=.43/root0.tp;p.Hips=new T.Vector3((rt.cx-root0.cx)*mpp,.95+(root0.cy-rt.cy)*mpp,(rt.tp/root0.tp-1)*1.2*ZG)}
   }
-  L.push(['پاها',k.leftKnee||k.rightKnee||k.leftAnkle||k.rightAnkle?'دیده می‌شوند':'دیده نمی‌شوند']);
-  return L;
-}
-
-/* دست و انگشت | Hand Analysis: هر انگشت باز است یا بسته */
-function handInfo(hd,w,h){
-  const L=[['موقعیت',where(hd.box,w,h)],['فاصله',dist(hd.box,h,null,[.5,.25,.1])]],st=[];let open=0;
-  for(const [k,n] of FN){
-    let c=hd.landmarks&&hd.landmarks[k]?hd.landmarks[k].curl:null;
-    if(!c&&hd.annotations&&hd.annotations[k]){const p=hd.annotations[k],wr=hd.annotations.palm[0],t=D(p[p.length-1],wr),mdl=D(p[1],wr);c=t>mdl*1.15?'none':t>mdl*.9?'half':'full'}
-    if(c==='none')open++;st.push(`${n}: ${c==='none'?'باز':c==='half'?'نیمه':'بسته'}`);
-  }
-  L.push(['انگشت‌ها',st.join('، ')],['انگشت باز',open+' عدد']);
-  return L;
-}
-
-/* حرکت | Motion: سرعت، جهت، نزدیک و دور شدن و چرخش سر از روی چند فریم اخیر */
-const HF=[],HH=[];
-function track(hist,b,now,yaw){
-  hist.push({t:now,cx:b[0]+b[2]/2,cy:b[1]+b[3]/2,h:b[3],yaw:yaw||0});
-  while(hist.length&&now-hist[0].t>1200)hist.shift();
-  const o=hist.find(e=>now-e.t>=250);if(!o)return null;
-  const c=hist[hist.length-1],dt=(now-o.t)/1000,vx=(c.cx-o.cx)/dt/c.h,vy=(c.cy-o.cy)/dt/c.h;
-  return {sp:Math.hypot(vx,vy),vx,vy,zr:(c.h/o.h-1)/dt,yr:(c.yaw-o.yaw)/dt};
-}
-function moveText(t){
-  if(!t)return 'در حال سنجش…';
-  const d=[];if(t.sp>=.3){if(Math.abs(t.vx)>Math.abs(t.vy)*.6)d.push('به '+sc(t.vx>0?'R':'L'));if(Math.abs(t.vy)>Math.abs(t.vx)*.6)d.push(t.vy>0?'به پایین':'به بالا')}
-  return (t.sp<.3?'ثابت':t.sp<1?'آهسته':'سریع')+(d.length?' — '+d.join(' و '):'');
-}
-
-/* کارت‌ها | Cards: ساختن و نمایش کارت‌های اطلاعات (حداکثر هر ۰٫۱۵ ثانیه) */
-const card=(t,L)=>L.length?`<div class="card"><b>${t}</b>${L.map(l=>`<div><span>${l[0]}:</span> ${l[1]}</div>`).join('')}</div>`:'';
-let lastInfo=0;
-function showInfo(fc,bd,hands,live,w,h){
-  const now=performance.now();if(live&&now-lastInfo<150)return;lastInfo=now;
-  let html='';const mv=[];
-  if(fc){
-    const fi=faceInfo(fc,w,h);
-    html+=card('سر و چهره'+(last.face.length>1?` (${last.face.length} نفر)`:''),fi.head)+card('چشم و پلک',fi.eyes)+card('لب و فک',fi.mouth);
-    if(live){const t=track(HF,fc.box,now,fi.yaw);mv.push(['سر',moveText(t)]);
-      if(t){mv.push(['نزدیک/دور شدن',t.zr>.3?'نزدیک می‌شود':t.zr<-.3?'دور می‌شود':'ثابت']);mv.push(['چرخش سر',Math.abs(t.yr)>40?'می‌چرخد به '+sc(t.yr>0?'R':'L'):'ثابت'])}}
-  }
-  if(bd){html+=card('بدن',bodyInfo(bd,w,h));if(live&&!fc){const t=track(HF,bd.box,now);mv.push(['بدن',moveText(t)]);if(t)mv.push(['نزدیک/دور شدن',t.zr>.3?'نزدیک می‌شود':t.zr<-.3?'دور می‌شود':'ثابت'])}}
-  hands.forEach((hd,i)=>{html+=card('دست '+(hands.length>1?(i+1):'')+' و انگشت',handInfo(hd,w,h))});
-  if(live&&hands[0])mv.push(['دست',moveText(track(HH,hands[0].box,now))]);else HH.length=0;
-  if(live&&!fc&&!bd)HF.length=0;
-  html+=card('حرکت',mv);
-  $('info').innerHTML=html||'<div class="card">چیزی پیدا نشد.</div>';
-}
-
-/* کشیدن نتیجه | Render: تصویر (آینه‌ای برای دوربین) را می‌کشد و روی آن کادرها، چهره، دست و اسکلت را علامت می‌زند */
-function render(){
-  if(!base)return;
-  const live=base===$('vid');mir=live&&$('cMirror').checked;
-  const c=$('view'),x=c.getContext('2d'),w=base.videoWidth||base.width,h=base.videoHeight||base.height,X=v=>mir?w-v:v;
-  c.width=w;c.height=h;x.save();if(mir){x.translate(w,0);x.scale(-1,1)}x.drawImage(base,0,0,w,h);x.restore();
-  if(!last)return;
-  const k=Math.max(1,w/(c.clientWidth||w)),bx=b=>[mir?w-b[0]-b[2]:b[0],b[1],b[2],b[3]];
-  x.lineWidth=2.5*k;x.font=`${14*k}px Tahoma`;
-  let nF=0,nB=0,nP=0,nH=0;const big=last.face.slice().sort((a,b)=>b.box[2]*b.box[3]-a.box[2]*a.box[3]);
-  for(const f of big){
-    if($('cFace').checked){box(x,bx(f.box),'#2ecc71','چهره '+Math.round(f.score*100)+'٪');nF++}
-    else if($('cDetail').checked)nF++;
-    if($('cDetail').checked&&f.mesh&&f.mesh.length>=468){
-      x.lineWidth=1.6*k;for(const [ids,col] of POLY)poly(x,ids.map(i=>f.mesh[i]),col,X);
-      if(f.mesh.length>=478){x.strokeStyle='#7cfc00';for(const i of [468,473]){x.beginPath();x.arc(X(f.mesh[i][0]),f.mesh[i][1],D(f.mesh[i],f.mesh[i+1]),0,7);x.stroke()}}
-      x.lineWidth=2.5*k;
+  const chestW=W.Chest||I;
+  /* سر | Head: زاویه‌ها از مش صورت */
+  if(f.face){const a=f.face.ang,hw=new T.Quaternion().setFromEuler(new T.Euler(a.pitch,-a.yaw,-a.roll,'YXZ'));
+    setW('Neck',chestW.clone().slerp(hw,.45));setW('Head',hw);
+    const m=f.face,sx={L:1,R:-1};
+    q.Jaw=axQ('x',cl((m.jaw-cal.jawMin)/.22,0,1.1)*28*RAD);
+    const gyw=cl((m.gx-cal.gx)*200,-30,30)*RAD,gpt=cl((m.gy-cal.gy)*120,-25,25)*RAD;
+    q.LeftEye=q.RightEye=new T.Quaternion().setFromEuler(new T.Euler(gpt,gyw,0,'YXZ'));
+    ['R','L'].forEach((s,i)=>{const o=cal.earOpen[i],c=cl((o*.85-m.ear[i])/(o*.55),0,1);q['Lid_'+s]=axQ('x',c*155*RAD)});
+    for(const s of ['L','R']){
+      for(const e of ['In','Out'])p['Brow_'+s+'_'+e]=new T.Vector3(...OFF['Brow_'+s+'_'+e]).add(new T.Vector3(0,(m.brow[s+'_'+e]-cal.brow[s+'_'+e])*.3,0));
+      const i=s==='R'?0:1;p['MouthCorner_'+s]=new T.Vector3(...OFF['MouthCorner_'+s]).add(new T.Vector3(sx[s]*(m.mw-cal.mw)*.08,(m.lift[i]-cal.lift[i])*.35,0));
     }
+  }else{setW('Neck',chestW);setW('Head',chestW)}
+  /* دست و انگشت | Hands: جهت کف دست از سه نقطه، هر بند انگشت از دو نقطه‌ی پشت‌سرهم */
+  for(const [S,sx,s] of [['Left',1,'L'],['Right',-1,'R']]){
+    const h=f.hands[s];if(!h){if(W[S+'LowerArm'])setW(S+'Hand',W[S+'LowerArm']);continue}
+    const P=h.map(toRig),Rw=frameXZ(P[9].clone().sub(P[0]),P[5].clone().sub(P[17])).multiply(frameXZ(new T.Vector3(sx,0,0),new T.Vector3(0,0,1)).invert());
+    setW(S+'Hand',Rw);
+    for(const fn in FING){const ix=FING[fn],names=fn==='Thumb'?['Metacarpal','Proximal','Distal']:['Proximal','Intermediate','Distal'];
+      names.forEach((n,i)=>aim(S+fn+n,P[ix[i+1]].clone().sub(P[ix[i]])))}
   }
-  if($('cBody').checked)for(const b of last.body){
-    const q={};for(const p of b.keypoints)if(p.score>0.3)q[p.part]=p.position;
-    x.strokeStyle='#4aa3ff';x.beginPath();
-    for(const [a,z] of LINKS)if(q[a]&&q[z]){x.moveTo(X(q[a][0]),q[a][1]);x.lineTo(X(q[z][0]),q[z][1])}
-    x.stroke();x.fillStyle='#4aa3ff';
-    for(const p in q){x.beginPath();x.arc(X(q[p][0]),q[p][1],x.lineWidth*1.6,0,7);x.fill()}
-    nB++;
-  }
-  const hands=$('cHand').checked?last.hand||[]:[];
-  for(const hd of hands){
-    if(hd.annotations){x.lineWidth=2*k;for(const [fn] of FN)if(hd.annotations[fn])poly(x,[hd.annotations.palm[0],...hd.annotations[fn]],'#ff9f1c',X)}
-    x.fillStyle='#ffe066';for(const p of hd.keypoints||[]){const q=p.position||p;x.beginPath();x.arc(X(q[0]),q[1],x.lineWidth*1.1,0,7);x.fill()}
-    x.lineWidth=2.5*k;nH++;
-  }
-  if($('cPerson').checked)for(const o of last.object)if(o.label==='person'){box(x,bx(o.box),'#ffa94d','انسان '+Math.round(o.score*100)+'٪');nP++}
-  $('nF').textContent=nF;$('nB').textContent=nB;$('nP').textContent=nP;$('nH').textContent=nH;
-  showInfo(big[0],$('cBody').checked?last.body[0]:null,hands,live,w,h);
+  return {q,p};
+}
+/* تنظیم چهره | Face Calibration: حالت عادی هر آدم از میانه‌ی همه‌ی فریم‌ها به‌دست می‌آید */
+function calibrate(fr){
+  const F=fr.map(x=>x.face).filter(Boolean),M=a=>pct(a,.5);
+  const c={jawMin:pct(F.map(x=>x.jaw),.05),gx:M(F.map(x=>x.gx)),gy:M(F.map(x=>x.gy)),mw:M(F.map(x=>x.mw)),
+    earOpen:[pct(F.map(x=>x.ear[0]),.9)||.3,pct(F.map(x=>x.ear[1]),.9)||.3],lift:[M(F.map(x=>x.lift[0])),M(F.map(x=>x.lift[1]))],brow:{}};
+  for(const k of ['R_In','R_Out','L_In','L_Out'])c.brow[k]=M(F.map(x=>x.brow[k]));
+  return c;
+}
+/* حل همه‌ی فریم‌ها | Solve All: ژست هر فریم + هموارسازی */
+function solveAll(fr,smooth,root){
+  const cal=calibrate(fr),root0=fr[0].rootUse,out=fr.map(f=>solveFrame(f,cal,root0,{root}));
+  const Q={},Pp={};
+  for(const n of ORDER){const has=out.some(o=>o.q[n]);if(has){Q[n]=out.map(o=>o.q[n]||new T.Quaternion());for(let i=1;i<Q[n].length;i++)if(Q[n][i].dot(Q[n][i-1])<0)Q[n][i].set(-Q[n][i].x,-Q[n][i].y,-Q[n][i].z,-Q[n][i].w)}
+    if(out.some(o=>o.p[n]))Pp[n]=out.map(o=>o.p[n]||new T.Vector3(...OFF[n]))}
+  if(smooth>0){const s=smooth/100;
+    for(const n in Q){const a=Q[n],b=a.map((x,i)=>{const pr=a[Math.max(0,i-1)],nx=a[Math.min(a.length-1,i+1)];const m=new T.Quaternion(pr.x*.25+x.x*.5+nx.x*.25,pr.y*.25+x.y*.5+nx.y*.25,pr.z*.25+x.z*.5+nx.z*.25,pr.w*.25+x.w*.5+nx.w*.25).normalize();return x.clone().slerp(m,s)});Q[n]=b}
+    for(const n in Pp){const a=Pp[n];Pp[n]=a.map((x,i)=>{const pr=a[Math.max(0,i-1)],nx=a[Math.min(a.length-1,i+1)];return x.clone().lerp(pr.clone().add(nx).add(x.clone().multiplyScalar(2)).multiplyScalar(.25),s)})}}
+  return {Q,P:Pp};
 }
 
-/* گزینه‌ها | Options: هر گزینه‌ای که خاموش باشد، مدلش اجرا نمی‌شود (سرعت بیشتر روی گوشی) */
-function applyOpts(){
-  const c=human.config,d=$('cDetail').checked;
-  c.face.enabled=$('cFace').checked||d;c.face.mesh.enabled=c.face.iris.enabled=d;
-  c.body.enabled=$('cBody').checked;c.hand.enabled=$('cHand').checked;c.object.enabled=$('cPerson').checked;
+/* ---- ۶ گروه‌ها و خروجی | 6 Groups & Export ---- */
+/* گروه استخوان‌ها | Bone Groups: بدن، دست و انگشت، چهره */
+const GROUPS={body:[],hands:[],face:['Neck','Head','Jaw','LeftEye','RightEye','Lid_L','Lid_R','Brow_L_In','Brow_L_Out','Brow_R_In','Brow_R_Out','MouthCorner_L','MouthCorner_R']};
+function defineGroups(){for(const S of ['Left','Right']){GROUPS.body.push(S+'UpperArm',S+'LowerArm',S+'UpperLeg',S+'LowerLeg',S+'Foot');GROUPS.hands.push(S+'Hand');for(const f in FING)for(const n of f==='Thumb'?['Metacarpal','Proximal','Distal']:['Proximal','Intermediate','Distal'])GROUPS.hands.push(S+f+n)}GROUPS.body.unshift('Hips','Spine','Chest')}
+let R=null; /* نتیجه | Result: {times,Q,P,miss,duration} */
+function makeClip(groups,name,root){
+  const tr=[],set=new Set(groups.flatMap(g=>GROUPS[g]));
+  for(const n of set){if(R.Q[n])tr.push(new T.QuaternionKeyframeTrack(n+'.quaternion',R.times,R.Q[n].flatMap(x=>x.toArray())));
+    if(R.P[n]&&(n!=='Hips'||root))tr.push(new T.VectorKeyframeTrack(n+'.position',R.times,R.P[n].flatMap(x=>x.toArray())))}
+  return new T.AnimationClip(name,-1,tr);
+}
+const selGroups=()=>[['body','cBody'],['hands','cHands'],['face','cFace']].filter(x=>$(x[1]).checked).map(x=>x[0]);
+async function exportGLB(clip){
+  restPose();const kids=man.children.slice(),sc=new T.Scene();sc.add(...kids);let buf;
+  try{buf=await new T.GLTFExporter().parseAsync(sc,{binary:true,animations:[clip]})}finally{man.add(...kids)}
+  applyPreviewTime();return buf;
+}
+async function buildFiles(){
+  const g=selGroups(),root=$('cRoot').checked,base=(window.vname||'video').replace(/\.[^.]+$/,''),files=[];
+  if($('cOne').checked||g.length===1)files.push([`${base}_mannequin_${g.length>1?'all':g[0]}.glb`,await exportGLB(makeClip(g,g.length>1?'Mocap':g[0],root))]);
+  else for(const x of g)files.push([`${base}_mannequin_${x}.glb`,await exportGLB(makeClip([x],x,root))]);
+  const fps=cl(+$('nFps').value||30,10,60);
+  if($('cBvh').checked)files.push([`${base}_mannequin.bvh`,makeBVH(g,fps,root)]);
+  if($('cArk').checked&&R.hasFace){const [c,j]=makeArkit(fps);files.push([`${base}_arkit_curves.csv`,c],[`${base}_arkit_curves.json`,j])}
+  return files;
+}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+async function download(){
+  if(!R||!selGroups().length)return;say('در حال ساخت فایل…',true);
+  const files=await buildFiles();
+  if(files.length===1)save(new Blob([files[0][1]],{type:'application/octet-stream'}),files[0][0]);
+  else{const z=new T.JSZip();for(const [n,b] of files)z.file(n,b);save(await z.generateAsync({type:'blob'}),'mannequin_animation.zip')}
+  say('فایل آماده شد: '+files.map(f=>f[0]).join('، '));
 }
 
-/* حلقه دوربین | Camera Loop: هر بار یک فریم می‌گیرد، تشخیص می‌دهد و نشان می‌دهد */
-async function loop(){
-  if(!running)return;
-  const v=$('vid');
-  if(v.readyState>=2&&!busy){
-    busy=true;
-    try{const t0=performance.now();base=v;last=await detect(v);render();$('nS').textContent=(fps=fps*.7+300/(performance.now()-t0)).toFixed(1)}catch(e){say('خطا: '+e.message)}
-    busy=false;
+/* BVH | BVH Export: اسکلت و حرکت با نرخ ثابت (برای ریتارگت در بلندر، مایا، آنریل و ...) */
+const resV=(arr,t)=>{const k=R.times;let i=0;while(i<k.length-2&&t>k[i+1])i++;return arr[i].clone().lerp(arr[i+1],cl((t-k[i])/(k[i+1]-k[i]),0,1))};
+const resQ=(arr,t)=>{const k=R.times;let i=0;while(i<k.length-2&&t>k[i+1])i++;return arr[i].clone().slerp(arr[i+1],cl((t-k[i])/(k[i+1]-k[i]),0,1))};
+function makeBVH(groups,fps,root){
+  const sel=new Set(groups.flatMap(g=>GROUPS[g])),kids={},order=[],L=[];
+  for(const n of ORDER)if(PARENT[n]&&!/^Brow_|^MouthCorner_/.test(n))(kids[PARENT[n]]=kids[PARENT[n]]||[]).push(n);
+  const w=(n,ind)=>{order.push(n);const pad=' '.repeat(ind);
+    L.push(`${pad}${n==='Hips'?'ROOT':'JOINT'} ${n}`,`${pad}{`,`${pad}  OFFSET ${(n==='Hips'?[0,0,0]:OFF[n]).map(v=>(v*100).toFixed(4)).join(' ')}`,`${pad}  CHANNELS ${n==='Hips'?'6 Xposition Yposition Zposition':'3'} Zrotation Xrotation Yrotation`);
+    for(const c of kids[n]||[])w(c,ind+2);
+    if(!(kids[n]||[]).length)L.push(`${pad}  End Site`,`${pad}  {`,`${pad}    OFFSET 0 2 0`,`${pad}  }`);
+    L.push(`${pad}}`)};
+  w('Hips',0);
+  const n=Math.max(2,Math.round(R.duration*fps)+1),rows=[];
+  for(let i=0;i<n;i++){const t=Math.min(R.duration,i/fps),row=[];
+    for(const b of order){
+      if(b==='Hips')row.push(...(R.P.Hips&&root?resV(R.P.Hips,t):new T.Vector3(...OFF.Hips)).toArray().map(v=>(v*100).toFixed(4)));
+      const e=new T.Euler().setFromQuaternion(R.Q[b]&&sel.has(b)?resQ(R.Q[b],t):new T.Quaternion(),'ZXY');
+      row.push((e.z/RAD).toFixed(4),(e.x/RAD).toFixed(4),(e.y/RAD).toFixed(4));
+    }
+    rows.push(row.join(' '));
   }
-  requestAnimationFrame(loop);
+  return 'HIERARCHY\n'+L.join('\n')+`\nMOTION\nFrames: ${n}\nFrame Time: ${(1/fps).toFixed(6)}\n`+rows.join('\n')+'\n';
+}
+/* منحنی‌های ARKit | ARKit Curves: ۵۲ حالت چهره + زاویه‌ی سر و چشم (تقریبی؛ فقط حالت‌هایی که از تصویر قابل‌اندازه‌گیری‌اند مقدار می‌گیرند) */
+const AK=['EyeBlinkLeft','EyeLookDownLeft','EyeLookInLeft','EyeLookOutLeft','EyeLookUpLeft','EyeSquintLeft','EyeWideLeft','EyeBlinkRight','EyeLookDownRight','EyeLookInRight','EyeLookOutRight','EyeLookUpRight','EyeSquintRight','EyeWideRight','JawForward','JawRight','JawLeft','JawOpen','MouthClose','MouthFunnel','MouthPucker','MouthRight','MouthLeft','MouthSmileLeft','MouthSmileRight','MouthFrownLeft','MouthFrownRight','MouthDimpleLeft','MouthDimpleRight','MouthStretchLeft','MouthStretchRight','MouthRollLower','MouthRollUpper','MouthShrugLower','MouthShrugUpper','MouthPressLeft','MouthPressRight','MouthLowerDownLeft','MouthLowerDownRight','MouthUpperUpLeft','MouthUpperUpRight','BrowDownLeft','BrowDownRight','BrowInnerUp','BrowOuterUpLeft','BrowOuterUpRight','CheekPuff','CheekSquintLeft','CheekSquintRight','NoseSneerLeft','NoseSneerRight','TongueOut','HeadYaw','HeadPitch','HeadRoll','LeftEyeYaw','LeftEyePitch','LeftEyeRoll','RightEyeYaw','RightEyePitch','RightEyeRoll'];
+function arkitFrame(m,c){
+  const v={},clo=i=>cl((c.earOpen[i]*.85-m.ear[i])/(c.earOpen[i]*.55),0,1),wide=i=>cl((m.ear[i]/c.earOpen[i]-1.05)*4,0,1);
+  v.EyeBlinkRight=clo(0);v.EyeBlinkLeft=clo(1);v.EyeWideRight=wide(0);v.EyeWideLeft=wide(1);
+  const dx=m.gx-c.gx,dy=m.gy-c.gy,hx=cl(Math.abs(dx)/.15,0,1);
+  if(dx>0){v.EyeLookOutLeft=hx;v.EyeLookInRight=hx}else{v.EyeLookInLeft=hx;v.EyeLookOutRight=hx}
+  v.EyeLookUpLeft=v.EyeLookUpRight=cl(-dy/.2,0,1);v.EyeLookDownLeft=v.EyeLookDownRight=cl(dy/.2,0,1);
+  v.JawOpen=cl((m.jaw-c.jawMin)/.22,0,1);const p=cl((c.mw-m.mw)/.08,0,1);v.MouthPucker=p*.8;v.MouthFunnel=p*cl(v.JawOpen*3,0,1)*.8;
+  const bd=k=>m.brow[k]-c.brow[k];
+  for(const [S,i,s] of [['Right',0,'R'],['Left',1,'L']]){const l=(m.lift[i]-c.lift[i])/.03;v['MouthSmile'+S]=cl(l,0,1);v['MouthFrown'+S]=cl(-l,0,1);
+    v['BrowDown'+S]=cl(-(bd(s+'_In')+bd(s+'_Out'))/2/.03,0,1);v['BrowOuterUp'+S]=cl(bd(s+'_Out')/.03,0,1)}
+  v.BrowInnerUp=cl((bd('R_In')+bd('L_In'))/2/.03,0,1);
+  v.HeadYaw=-m.ang.yaw;v.HeadPitch=m.ang.pitch;v.HeadRoll=-m.ang.roll;
+  const gy=cl(dx*200,-30,30)*RAD,gp=cl(dy*120,-25,25)*RAD;v.LeftEyeYaw=v.RightEyeYaw=gy;v.LeftEyePitch=v.RightEyePitch=gp;
+  return AK.map(k=>v[k]||0);
+}
+function makeArkit(fps){
+  const base=R.frames.map(f=>arkitFrame(f.face,R.cal)),n=Math.max(2,Math.round(R.duration*fps)+1),rows=[],k=R.times;
+  for(let i=0;i<n;i++){const t=Math.min(R.duration,i/fps);let j=0;while(j<k.length-2&&t>k[j+1])j++;const u=cl((t-k[j])/(k[j+1]-k[j]),0,1);
+    rows.push({i,t,v:base[j].map((x,c)=>x+(base[j+1][c]-x)*u)})}
+  const tc=i=>{const sec=Math.floor(i/fps),ff=i%fps,z=n=>String(n).padStart(2,'0');return `${z(Math.floor(sec/3600))}:${z(Math.floor(sec/60)%60)}:${z(sec%60)}:${z(ff)}.${String(Math.round(ff/fps*1000)).padStart(3,'0')}`};
+  const csv='Timecode,BlendShapeCount,'+AK.join(',')+'\n'+rows.map(r=>tc(r.i)+','+AK.length+','+r.v.map(x=>x.toFixed(5)).join(',')).join('\n')+'\n';
+  const json=JSON.stringify({fps,note:'HeadYaw+ = toward subject left, HeadPitch+ = down, HeadRoll+ = top of head toward subject right (radians). Values are approximate; unmeasured shapes are 0.',names:AK,frames:rows.map(r=>({t:+r.t.toFixed(4),values:r.v.map(x=>+x.toFixed(5))}))});
+  return [csv,json];
 }
 
-/* روشن ماندن صفحه | Keep Awake: تا دوربین باز است صفحه‌ی گوشی خاموش نمی‌شود */
-async function keepAwake(on){
-  try{if(on&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen');else if(wl){await wl.release();wl=null}}catch(e){}
+/* ---- ۷ نمایشگر | 7 Viewer ---- */
+/* نمایشگر سه‌بعدی | 3D Viewer: مانکن، نور، چرخاندن با انگشت و پخش انیمیشن */
+let rd,scene,cam,ctl,mixer=null,action=null,playing=false,clock=null;
+function initViewer(){
+  rd=new T.WebGLRenderer({canvas:$('c3'),antialias:true,alpha:true,preserveDrawingBuffer:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));
+  scene=new T.Scene();cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.set(0,1.1,4.2);
+  scene.add(new T.HemisphereLight(0xffffff,0x445566,1.5));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(2,4,3);scene.add(dl);
+  const grid=new T.GridHelper(4,16,0x445577,0x2a3550);scene.add(grid);
+  buildMannequin();scene.add(man);defineGroups();
+  ctl=new T.OrbitControls(cam,$('c3'));ctl.target.set(0,.95,0);ctl.enableDamping=true;clock=new T.Clock();
+  const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  addEventListener('resize',fit);fit();
+  (function loop(){requestAnimationFrame(loop);const d=clock.getDelta();if(playing&&mixer){mixer.update(d);$('sl').value=action.time;tmShow()}ctl.update();rd.render(scene,cam)})();
 }
+const tmShow=()=>{$('tm').textContent=(action?action.time:0).toFixed(2)+' / '+(R?R.duration:0).toFixed(2)};
+function setPreview(){
+  if(!R)return;restPose();const g=selGroups();if(mixer)mixer.stopAllAction();
+  if(!g.length){mixer=null;action=null;return}
+  const clip=makeClip(g,'Preview',$('cRoot').checked);mixer=new T.AnimationMixer(man);action=mixer.clipAction(clip);action.play();
+  $('sl').max=R.duration;$('sl').disabled=$('bPlay').disabled=false;applyPreviewTime();
+}
+function applyPreviewTime(){if(mixer){mixer.update(0);tmShow()}}
+function setPlaying(on){playing=on;$('bPlay').textContent=on?'مکث':'پخش'}
 
-/* دوربین | Camera: روشن و خاموش کردن دوربین (روی گوشی با کیفیت کمتر برای سرعت بیشتر) */
-function stopCam(){
-  running=false;if(stream)stream.getTracks().forEach(t=>t.stop());
-  HF.length=HH.length=0;stream=null;$('bStop').disabled=$('bFlip').disabled=true;keepAwake(false);
+/* ---- ۸ پردازش فیلم | 8 Video Processing ---- */
+/* رفتن به یک لحظه‌ی فیلم | Seek: منتظر می‌ماند تا تصویر همان لحظه آماده شود */
+const seek=async(v,t)=>{await new Promise(ok=>{if(Math.abs(v.currentTime-t)<1e-3){setTimeout(ok,30);return}const f=()=>{v.removeEventListener('seeked',f);ok()};v.addEventListener('seeked',f);v.currentTime=t});for(let i=0;i<150&&v.readyState<2;i++)await new Promise(r=>setTimeout(r,20))};
+/* پیش‌نمایش فریم | Frame Preview: فریم در حال پردازش با نقطه‌های تشخیص */
+function showFrame(cv,o){
+  const c=$('frm'),x=c.getContext('2d'),s=Math.min(1,320/cv.width);c.hidden=false;c.width=cv.width*s;c.height=cv.height*s;x.drawImage(cv,0,0,c.width,c.height);
+  x.fillStyle='#7cfc00';if(o.body)for(const n in o.body){x.beginPath();x.arc(o.body[n][0]*s,o.body[n][1]*s,2.5,0,7);x.fill()}
+  x.fillStyle='#ffa94d';for(const h of [o.hands.L,o.hands.R])if(h)for(const p of h){x.beginPath();x.arc(p[0]*s,p[1]*s,2,0,7);x.fill()}
 }
-async function startCam(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('این مرورگر یا آدرس اجازه‌ی دوربین نمی‌دهد (آدرس باید https یا localhost باشد).');return}
-  stopCam();say('در حال باز کردن دوربین…',true);
+let busy=false;
+/* پردازش | Process: هر فریم جداگانه از فیلم گرفته و کامل تشخیص داده می‌شود */
+async function startProcessing(opt){
+  const v=$('vid'),N=opt.N,t0=opt.t0,t1=opt.t1;busy=true;setPlaying(false);
+  $('pg').hidden=false;$('pp').style.width='0';$('bGo').disabled=$('bDl').disabled=true;
+  const fr=[],cv=document.createElement('canvas'),t00=performance.now();
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:innerWidth<700?640:960}},audio:false});
-    const v=$('vid');v.srcObject=stream;await v.play();
-    last=null;running=true;$('bStop').disabled=$('bFlip').disabled=false;say('دوربین روشن است.');keepAwake(true);loop();
-  }catch(e){say('دوربین باز نشد: '+(e.name==='NotAllowedError'?'اجازه داده نشد.':e.message))}
-}
-
-/* عکس | Photo: انتخاب عکس از گالری و تشخیص روی آن */
-async function usePhoto(file){
-  stopCam();say('در حال تشخیص…',true);
-  try{
-    const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
-    const s=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));
-    const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(img.src);base=c;last=await detect(c);render();
-    say(last.face.length+last.body.length+last.object.length?'تمام شد.':'چیزی پیدا نشد.');
+    for(let i=0;i<N;i++){
+      const t=Math.min(t0+(t1-t0)*i/(N-1),Math.max(0,v.duration-.001));await seek(v,t);
+      const s=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));cv.width=Math.round(v.videoWidth*s);cv.height=Math.round(v.videoHeight*s);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+      let r;try{r=await human.detect(cv)}catch(e){const nb={webgl:'wasm',wasm:'cpu'}[human.config.backend];if(!nb)throw e;human.config.backend=nb;await human.init();r=await human.detect(cv)}
+      const o=await extract(r,cv);fr.push(o);showFrame(cv,o);
+      const p=Math.round((i+1)/N*100),el=(performance.now()-t00)/1000,eta=Math.round(el/(i+1)*(N-i-1));
+      $('pp').style.width=p+'%';say(`پردازش فریم ${i+1} از ${N} (${p}٪) — حدود ${eta} ثانیه باقی مانده`,true);
+    }
+    say('در حال ساختن انیمیشن…',true);await new Promise(r=>setTimeout(r,30));
+    const miss=fillGaps(fr,opt.upper),times=fr.map((_,i)=>(t1-t0)*i/(N-1));
+    if(miss.body===N)throw new Error('بدنی در فیلم پیدا نشد');
+    ZG=(opt.z===undefined?80:opt.z)/100;const sol=solveAll(fr,opt.smooth,true);R={times,Q:sol.Q,P:sol.P,miss,duration:times[N-1],frames:fr,cal:calibrate(fr),hasFace:miss.face<N};
+    setPreview();setPlaying(true);$('bDl').disabled=false;
+    say(`تمام شد. بدن در ${N-miss.body} فریم${miss.upperOnly?' (فقط نیمه‌ی بالا؛ پاها نادیده گرفته شد)':''}، دست در ${N-miss.hands} فریم و چهره در ${N-miss.face} فریم از ${N} فریم پیدا شد (جاهای خالی از فریم نزدیک پر شد).`);
   }catch(e){say('خطا: '+e.message)}
+  busy=false;$('bGo').disabled=false;
 }
-
-/* رویدادها | Events: وصل کردن دکمه‌ها به کارها (و خاموش شدن دوربین وقتی برنامه کنار می‌رود) */
-$('bCam').onclick=startCam;
-$('bStop').onclick=()=>{stopCam();say('دوربین خاموش شد.')};
-$('bFlip').onclick=()=>{facing=facing==='user'?'environment':'user';$('cMirror').checked=facing==='user';startCam()};
-$('bRetry').onclick=boot;
-$('fPic').onchange=e=>{if(e.target.files[0])usePhoto(e.target.files[0]);e.target.value=''};
-/* تغییر گزینه | Option Change: برای عکس دوباره تشخیص می‌دهد، برای دوربین خودش در فریم بعد اعمال می‌شود */
-for(const id of ['cFace','cDetail','cBody','cHand','cPerson','cMirror'])$(id).onchange=async()=>{if(base&&base!==$('vid')){last=await detect(base);}render()};
-document.onvisibilitychange=()=>{if(document.hidden&&running){stopCam();say('برای صرفه‌جویی در باتری دوربین خاموش شد؛ دوباره باز کنید.')}};
+/* رویدادها | Events: وصل کردن دکمه‌ها به کارها */
+$('fVid').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;window.vname=f.name;const v=$('vid');v.src=URL.createObjectURL(f);v.hidden=false;say('در حال خواندن فیلم…',true);
+  v.onloadedmetadata=()=>{$('tA').value=0;$('tB').value=v.duration.toFixed(1);$('tA').max=$('tB').max=v.duration;$('vinfo').textContent=`${f.name} — ${v.duration.toFixed(1)} ثانیه — ${v.videoWidth}×${v.videoHeight}`;$('bGo').disabled=false;say('فیلم آماده است. تنظیمات را ببینید و «شروع پردازش» را بزنید.')};
+  v.onerror=()=>say('این فیلم در این مرورگر باز نشد. فرمت MP4 یا WebM را امتحان کنید.');
+};
+$('rN').oninput=()=>$('vN').textContent=$('rN').value;$('rS').oninput=()=>$('vS').textContent=$('rS').value;$('rZ').oninput=()=>$('vZ').textContent=$('rZ').value;
+$('bGo').onclick=()=>{const d=$('vid').duration,a=cl(+$('tA').value||0,0,d),b=cl(+$('tB').value||d,0,d);if(b-a<.2){say('بازه‌ی زمانی خیلی کوتاه است.');return}
+  startProcessing({N:cl(+$('rN').value,30,60),t0:a,t1:b,smooth:+$('rS').value,root:$('cRoot').checked,z:+$('rZ').value,upper:$('cUpper').checked})};
+$('bDl').onclick=download;$('bRetry').onclick=boot;
+$('bPlay').onclick=()=>setPlaying(!playing);
+$('sl').oninput=()=>{setPlaying(false);if(action){action.time=+$('sl').value;applyPreviewTime()}};
+for(const id of ['cBody','cHands','cFace','cRoot'])$(id).onchange=()=>{const t=action?action.time:0;setPreview();if(action){action.time=t;applyPreviewTime()}};
 
 /* شروع | Startup: ثبت ذخیره‌ی آفلاین و شروع دانلود */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
